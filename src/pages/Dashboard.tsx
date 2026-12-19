@@ -12,7 +12,6 @@ import {
   Cake,
   CalendarDays,
   CheckCircle,
-  Clock,
   Search,
   Users,
 } from "lucide-react";
