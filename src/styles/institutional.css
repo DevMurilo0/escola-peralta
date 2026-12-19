@@ -3194,3 +3194,30 @@
   .institutional .menu-is-open .menu-pencil-icon i { transform: rotate(39deg); }
   .institutional .menu-is-open .menu-pencil-icon i + i { width: 17px; transform: rotate(-49deg); }
 }
+
+
+/* Menu mobile: entrada e saída com opacidade constante, usando só deslocamento. */
+@media (max-width: 1050px) {
+  .institutional .site-nav nav,
+  .institutional .site-nav nav.is-open {
+    display: flex;
+    visibility: hidden;
+    opacity: 1;
+    pointer-events: none;
+    transform: translateX(calc(100% + 40px)) rotate(7deg);
+    transform-origin: top right;
+    transition:
+      transform 460ms cubic-bezier(.52, 0, .7, .35),
+      visibility 0s linear 460ms;
+  }
+
+  .institutional .site-nav nav.is-open {
+    visibility: visible;
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateX(0) rotate(0);
+    transition:
+      transform 520ms cubic-bezier(.18, .85, .28, 1.045),
+      visibility 0s;
+  }
+}
