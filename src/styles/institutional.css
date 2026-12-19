@@ -3149,3 +3149,48 @@
 @media (prefers-reduced-motion: reduce) {
   .institutional .site-nav, .institutional .brand-signature img { transition: none; }
 }
+
+@media (max-width: 1050px) {
+  .institutional .site-nav nav {
+    transform: translateX(calc(100% + 40px)) rotate(7deg) scale(.96);
+    transition: transform 420ms cubic-bezier(.55,.05,.75,.4), opacity 320ms ease, visibility 0s linear 420ms;
+  }
+  .institutional .site-nav nav.is-open {
+    transform: translateX(0) rotate(0deg) scale(1);
+    transition: transform 520ms cubic-bezier(.18,.85,.28,1.045), opacity 320ms ease, visibility 0s;
+  }
+  .institutional .menu-welcome button {
+    position: relative;
+    flex: 0 0 44px;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    font-size: 0;
+    background: var(--sun);
+    color: var(--deep-blue);
+    border: 1px solid var(--deep-blue);
+    border-radius: 45% 55% 42% 52%;
+    box-shadow: 2px 3px 0 var(--deep-blue);
+    transform: rotate(7deg);
+    transition: transform 240ms ease;
+  }
+  .institutional .menu-welcome button::before,
+  .institutional .menu-welcome button::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 19px;
+    height: 3px;
+    background: currentColor;
+    border-radius: 60% 35% 45% 40%;
+    transform: translate(-50%,-50%) rotate(39deg);
+  }
+  .institutional .menu-welcome button::after {
+    width: 17px;
+    transform: translate(-50%,-50%) rotate(-49deg);
+  }
+  .institutional .menu-welcome button:hover { transform: rotate(-7deg) scale(1.05); }
+  .institutional .menu-is-open .menu-pencil-icon i { transform: rotate(39deg); }
+  .institutional .menu-is-open .menu-pencil-icon i + i { width: 17px; transform: rotate(-49deg); }
+}
