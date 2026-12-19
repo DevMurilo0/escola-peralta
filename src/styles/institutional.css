@@ -3041,3 +3041,57 @@
   .institutional .brand-signature img { width: 76px; height: 66px; }
   .institutional .site-nav.is-scrolled .brand-signature img { width: 68px; height: 58px; }
 }
+
+/* Ilha Peralta: assinatura original sobre um recorte de papel, inspirado na natureza. */
+.institutional .brand-signature {
+  position: relative;
+  isolation: isolate;
+  gap: 5px;
+  padding-inline: 3px 10px;
+  text-decoration: none;
+}
+.institutional .brand-signature::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 4px -2px 5px -3px;
+  border-radius: 39% 22% 29% 20% / 48% 34% 43% 37%;
+  background: #fffdf5;
+  border: 1px solid #f6e9c7;
+  box-shadow: -2px 4px 0 #dfb94e, 3px 5px 0 #a6c988;
+  transform: rotate(-2deg);
+  pointer-events: none;
+}
+.institutional .brand-signature::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: 13px;
+  height: 8px;
+  top: 8px;
+  right: 11px;
+  background: #f2ce55;
+  border-radius: 80% 12% 80% 12%;
+  transform: rotate(-28deg);
+  pointer-events: none;
+}
+.institutional .brand-signature img {
+  object-fit: contain;
+  flex: none;
+}
+.institutional .brand-signature .brand-name {
+  color: var(--deep-blue);
+  font-weight: 700;
+}
+.institutional .brand-signature .brand-name small {
+  color: var(--leaf);
+  font-weight: 700;
+  font-size: 10px;
+  letter-spacing: .16em;
+}
+@media (max-width: 600px) {
+  .institutional .brand-signature { gap: 2px; padding-inline: 1px 8px; }
+  .institutional .brand-signature .brand-name { font-size: clamp(21px, 6vw, 25px); }
+  .institutional .brand-signature::before { inset: 3px -1px 4px -2px; }
+  .institutional .brand-signature::after { width: 10px; height: 6px; top: 6px; right: 9px; }
+}
