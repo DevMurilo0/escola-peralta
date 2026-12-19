@@ -3095,3 +3095,27 @@
   .institutional .brand-signature::before { inset: 3px -1px 4px -2px; }
   .institutional .brand-signature::after { width: 10px; height: 6px; top: 6px; right: 9px; }
 }
+
+/* Respiro entre a faixa de palavras e a onda; informações do hero mais distribuídas. */
+.institutional .discovery-ribbon { padding-bottom: 42px; }
+.institutional .hero-edge { height: 24px; bottom: -1px; }
+.institutional .hero-description { max-width: 52ch; }
+.institutional .hero-facts {
+  max-width: 100%;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 22px;
+  margin-top: 20px;
+}
+.institutional .hero-facts span:last-child { width: auto; margin-top: 0; }
+@media (min-width: 601px) {
+  .institutional .opening-copy { padding-right: 18px; }
+  .institutional .hero-actions { margin-top: 20px; }
+  .institutional .hero-facts { max-width: 390px; }
+}
+@media (max-width: 600px) {
+  .institutional .discovery-ribbon { padding-bottom: 32px; }
+  .institutional .hero-edge { height: 20px; }
+  .institutional .hero-facts { gap: 5px 12px; margin-top: 10px; }
+}
