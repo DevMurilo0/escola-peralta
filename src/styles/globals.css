@@ -4168,3 +4168,49 @@ td {
 .portal .secondary:hover { background-color: #e0eaf8; color: #24549a; }
 .portal .sidebar nav a.selected { box-shadow: inset 3px 0 0 #24549a; }
 .portal .dashboard-welcome { background: linear-gradient(135deg,#e7effb,#fff8e7); }
+
+
+/* Paleta azul explícita nas superfícies e ações do Portal do Professor. */
+.portal,
+.login-page {
+  --primary: #24549a;
+  --secondary: #e7eef9;
+  --background: #f5f4ee;
+  --foreground: #203650;
+}
+
+.login-card form > button,
+.portal button:not(.secondary),
+.portal .button:not(.secondary) {
+  background-color: #24549a;
+  color: #fff;
+}
+
+.login-card form > button:hover,
+.portal button:not(.secondary):hover,
+.portal .button:not(.secondary):hover {
+  background-color: #3266ac;
+}
+
+.portal .sidebar nav a.selected {
+  background-color: #e4edf9;
+  border-color: #d8e5f6;
+  color: #24549a;
+  box-shadow: inset 3px 0 0 #24549a;
+}
+
+.portal .sidebar nav a.selected .sidebar-nav-icon {
+  background-color: #24549a;
+  color: #fff;
+}
+
+.portal .dashboard-welcome {
+  background:
+    radial-gradient(circle at 92% 16%, rgb(185 87 57 / 7%), transparent 10rem),
+    linear-gradient(135deg, #e7effb 0%, #f7f3e7 100%);
+}
+
+.portal .stats svg {
+  background-color: #e7effb;
+  color: #24549a;
+}
