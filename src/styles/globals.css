@@ -4278,3 +4278,273 @@ td {
     width: 100%;
   }
 }
+
+
+/* Painel docente inspirado nos atalhos úteis da MPP, com a paleta azul Peralta. */
+.portal .dashboard-stats {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.portal .dashboard-stats > div {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-content: start;
+  align-items: center;
+  column-gap: 12px;
+  row-gap: 3px;
+}
+
+.portal .dashboard-stats > div svg {
+  grid-row: span 2;
+  margin: 0;
+}
+
+.portal .dashboard-stats > div strong {
+  line-height: 1.15;
+}
+
+.portal .dashboard-stats > div > span,
+.portal .dashboard-stats > div > small {
+  grid-column: 2;
+}
+
+.portal .dashboard-stats > div > span {
+  color: #526b8c;
+  font-size: 12px;
+}
+
+.portal .dashboard-stats > div > small {
+  color: #728198;
+  font-size: 10px;
+  line-height: 1.4;
+}
+
+.dashboard-birthday-panel {
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 17px;
+  margin: 9px 0 25px;
+  padding: 18px 21px;
+  border: 1px solid #e8dcb6;
+  border-radius: 18px 18px 18px 7px;
+  background: linear-gradient(110deg, #fff8e5 0%, #f2f6fd 100%);
+}
+
+.dashboard-birthday-icon {
+  width: 50px;
+  height: 50px;
+  display: grid;
+  place-items: center;
+  border-radius: 42% 58% 46% 54%;
+  background: #f4dfa0;
+  color: #24549a;
+  transform: rotate(-5deg);
+}
+
+.dashboard-birthday-copy .eyebrow {
+  margin-bottom: 3px;
+  color: #647a9b;
+}
+
+.dashboard-birthday-copy h2 {
+  margin-bottom: 3px;
+  font-size: 19px;
+  letter-spacing: -.4px;
+}
+
+.dashboard-birthday-copy p {
+  margin: 0;
+  color: #62748a;
+  font-size: 13px;
+}
+
+.dashboard-birthday-link {
+  white-space: nowrap;
+  border-radius: 11px;
+}
+
+.dashboard-class-enrollment {
+  margin-top: 16px !important;
+  padding-top: 14px !important;
+}
+
+.dashboard-class-actions {
+  margin-top: 12px;
+  gap: 8px;
+}
+
+.dashboard-class-actions .button {
+  min-height: 40px;
+  padding: 8px 11px;
+  border-radius: 10px;
+  font-size: 12px;
+}
+
+.directory-heading {
+  align-items: flex-end;
+  margin-top: 4px;
+}
+
+.directory-heading > div > p {
+  margin-bottom: 0;
+}
+
+.directory-count {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #496585;
+  white-space: nowrap;
+}
+
+.directory-panel {
+  padding: 23px;
+}
+
+.directory-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 17px;
+}
+
+.directory-search {
+  position: relative;
+  display: block;
+  flex: 1 1 320px;
+  max-width: 480px;
+  color: #637995;
+}
+
+.directory-search svg {
+  position: absolute;
+  top: 50%;
+  left: 13px;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.directory-search input {
+  min-height: 46px;
+  padding: 10px 14px 10px 40px;
+  border-color: #d8e2ef;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.directory-birthday-filter {
+  min-height: 44px;
+  padding: 8px 12px;
+  gap: 8px;
+  border-radius: 11px;
+  white-space: nowrap;
+}
+
+.directory-birthday-filter.selected {
+  border: 1px solid #24549a;
+  background: #24549a;
+  color: #fff;
+}
+
+.directory-birthday-filter > span {
+  min-width: 22px;
+  padding: 1px 6px;
+  border-radius: 20px;
+  background: rgb(36 84 154 / 9%);
+  font-size: 11px;
+  text-align: center;
+}
+
+.directory-birthday-filter.selected > span {
+  background: rgb(255 255 255 / 20%);
+}
+
+.directory-table {
+  min-width: 780px;
+}
+
+.directory-table th {
+  background: #f1f5fb;
+}
+
+.directory-table td {
+  vertical-align: middle;
+}
+
+.directory-birthday-tag {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 3px;
+  color: #536f99;
+  font-size: 10px;
+}
+
+.directory-academic-link {
+  min-height: 38px;
+  padding: 7px 10px;
+  gap: 6px;
+  border-radius: 9px;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.directory-empty {
+  margin-top: 16px;
+}
+
+@media (max-width: 1000px) {
+  .portal .dashboard-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 700px) {
+  .dashboard-birthday-panel {
+    grid-template-columns: 44px minmax(0, 1fr);
+    gap: 12px;
+    padding: 16px;
+  }
+
+  .dashboard-birthday-icon {
+    width: 42px;
+    height: 42px;
+  }
+
+  .dashboard-birthday-link {
+    grid-column: 1 / -1;
+    width: 100%;
+  }
+
+  .directory-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .directory-toolbar {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .directory-search {
+    max-width: none;
+    flex-basis: auto;
+  }
+
+  .directory-birthday-filter {
+    justify-content: flex-start;
+  }
+
+  .directory-panel {
+    padding: 17px 12px;
+  }
+}
+
+@media (max-width: 540px) {
+  .portal .dashboard-stats {
+    grid-template-columns: 1fr;
+  }
+}
