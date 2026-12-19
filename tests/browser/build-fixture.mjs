@@ -12,6 +12,8 @@ const result = await build({
   alias: {
     "@/features/classes/academic-actions": resolve("tests/browser/fixture-actions.ts"),
     "@/features/auth/actions": resolve("tests/browser/fixture-actions.ts"),
+    "@/features/auth/auth-context": resolve("tests/browser/fixture-auth.ts"),
+    "@/shared/supabase/client": resolve("tests/browser/fixture-db.ts"),
     "@/shared/hooks/use-resource": resolve("tests/browser/fixture-navigation.ts"),
   },
   logLevel: "error",
