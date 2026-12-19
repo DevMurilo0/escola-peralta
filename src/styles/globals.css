@@ -4214,3 +4214,67 @@ td {
   background-color: #e7effb;
   color: #24549a;
 }
+
+
+/* Atalhos inspirados no painel docente da MPP, adaptados às turmas da Peralta. */
+.dashboard-attendance-link {
+  width: fit-content;
+  margin-top: 18px;
+  border-radius: 12px;
+  box-shadow: 0 8px 18px rgb(36 84 154 / 16%);
+}
+
+.dashboard-classes-heading {
+  align-items: flex-end;
+  gap: 18px;
+}
+
+.dashboard-class-search {
+  position: relative;
+  display: block;
+  width: min(100%, 320px);
+  flex: 0 1 320px;
+  color: #637995;
+}
+
+.dashboard-class-search svg {
+  position: absolute;
+  left: 13px;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.dashboard-class-search input {
+  min-height: 46px;
+  padding: 10px 14px 10px 40px;
+  border-color: #d8e2ef;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.dashboard-class-search input:focus {
+  border-color: #6e91c1;
+  box-shadow: 0 0 0 3px rgb(36 84 154 / 10%);
+}
+
+.dashboard-no-classes {
+  grid-column: 1 / -1;
+}
+
+@media (max-width: 700px) {
+  .dashboard-classes-heading {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .dashboard-class-search {
+    width: 100%;
+    flex-basis: auto;
+  }
+
+  .dashboard-attendance-link {
+    width: 100%;
+  }
+}
