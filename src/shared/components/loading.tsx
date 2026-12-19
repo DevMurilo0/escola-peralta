@@ -7,7 +7,7 @@ export default function Loading() {
         <div className="peralta-loading-art" aria-hidden="true">
           <span className="peralta-loading-star">✦</span>
           <span className="peralta-loading-spark">✧</span>
-          <img src="/images/brand/escola-peralta-logo-refinada.webp" alt="" width={108} height={108} />
+          <img src="/images/brand/escola-peralta-logo-refinada.webp" alt="" width={108} height={108} loading="eager" decoding="sync" fetchPriority="high" />
         </div>
         <strong>Escola Peralta</strong>
         <p>Preparando novas descobertas…</p>
