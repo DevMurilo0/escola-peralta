@@ -2749,3 +2749,67 @@
     transition: none;
   }
 }
+
+/* Menu Peralta: dois traços de lápis, com movimento apenas de composição. */
+@media (max-width: 1050px) {
+  .institutional .site-menu-toggle {
+    width: auto;
+    min-width: 88px;
+    padding: 0 13px;
+    gap: 9px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 24px 24px 24px 9px;
+    background: var(--sun);
+    color: var(--deep-blue);
+    border-color: var(--deep-blue);
+    font: 700 14px/1 var(--body);
+    box-shadow: 2px 2px 0 var(--deep-blue);
+  }
+  .institutional .menu-pencil-icon {
+    display: grid;
+    place-items: center;
+    width: 21px;
+    height: 22px;
+    position: relative;
+  }
+  .institutional .menu-pencil-icon i {
+    position: absolute;
+    width: 20px;
+    height: 3px;
+    background: currentColor;
+    border-radius: 4px;
+    transition: transform 180ms ease;
+    transform: translateY(-4px) rotate(-5deg);
+  }
+  .institutional .menu-pencil-icon i + i {
+    width: 15px;
+    transform: translate(2px, 4px) rotate(-5deg);
+  }
+  .institutional .menu-is-open .menu-pencil-icon i {
+    transform: rotate(45deg);
+  }
+  .institutional .menu-is-open .menu-pencil-icon i + i {
+    width: 20px;
+    transform: rotate(-45deg);
+  }
+  .institutional .site-nav nav.is-open {
+    height: auto;
+    max-height: calc(100dvh - 92px);
+    overscroll-behavior: contain;
+    background: var(--paper);
+    border-bottom: 3px solid var(--blue);
+    border-radius: 0 0 24px 24px;
+  }
+  .institutional .site-nav nav > a:not(.nav-portal) {
+    border-bottom: 1px solid #2353a025;
+  }
+}
+@media (max-width: 800px), (pointer: coarse) {
+  .institutional [data-float] {
+    animation: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .institutional .menu-pencil-icon i { transition: none; }
+}
