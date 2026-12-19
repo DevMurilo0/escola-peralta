@@ -12,13 +12,13 @@
   font-display: swap;
 }
 :root {
-  --primary: #234c40;
-  --secondary: #e4eadf;
+  --primary: #24549a;
+  --secondary: #e3ebf8;
   --accent: #b95739;
   --background: #f8f6f0;
-  --foreground: #263e35;
-  --muted: #59685f;
-  --border: #dce1d8;
+  --foreground: #203650;
+  --muted: #53677e;
+  --border: #dce4ef;
   --surface: #fff;
   --font-sans: Arial, Helvetica, sans-serif;
   --font-display: Georgia, "Times New Roman", serif;
@@ -73,32 +73,32 @@ button,
 }
 button:hover,
 .button:hover {
-  background: #346451;
+  background: #3266ac;
 }
 button:disabled {
   opacity: 0.5;
   cursor: not-allowed;
 }
 .secondary {
-  background: #f3f5f0;
+  background: #eff4fb;
   color: var(--primary);
   border-color: var(--border);
 }
 .secondary:hover {
-  background: #e4eadd;
+  background: #e0eaf8;
 }
 input,
 select {
   width: 100%;
   min-height: 44px;
-  border: 1px solid #aebbb1;
+  border: 1px solid #aebed4;
   border-radius: 7px;
   padding: 10px 12px;
   background: white;
   color: var(--foreground);
 }
 input:disabled {
-  background: #eef0eb;
+  background: #edf1f7;
 }
 input[type="checkbox"],
 input[type="radio"] {
@@ -179,7 +179,7 @@ summary:focus-visible {
   display: inline-flex;
   padding: 6px 12px;
   border-radius: 30px;
-  background: #eaf0e6;
+  background: #e7eef9;
   font-size: 12px;
   white-space: normal;
 }
@@ -232,7 +232,7 @@ summary:focus-visible {
   color: var(--foreground);
 }
 .feedback {
-  background: #edf1e8;
+  background: #eaf1fb;
   border-left: 3px solid var(--primary);
   padding: 12px 15px;
   border-radius: 4px;
@@ -355,7 +355,7 @@ td {
   height: 150px;
   border-radius: 12px;
   margin: 22px 0;
-  background: #e4e9e0;
+  background: #e2eaf5;
   animation: pulse 1.5s infinite;
 }
 @keyframes pulse {
@@ -430,7 +430,7 @@ td {
   position: relative;
   overflow: hidden;
   min-height: 260px;
-  background: #e4e9db;
+  background: #e2eaf5;
 }
 .hero-media {
   height: 460px;
@@ -442,7 +442,7 @@ td {
   height: 100%;
   position: absolute;
   inset: 0;
-  background: #d9e2d2;
+  background: #d9e4f2;
   overflow: hidden;
 }
 .media-circle {
@@ -450,13 +450,13 @@ td {
   width: 260px;
   height: 260px;
   border-radius: 50%;
-  background: #c5d2b6;
+  background: #c5d6ec;
   top: -60px;
   left: 8%;
 }
 .media-arch {
   position: absolute;
-  border: 55px solid #a8bfaa;
+  border: 55px solid #a5bcd9;
   border-bottom: 0;
   border-radius: 240px 240px 0 0;
   width: 340px;
@@ -469,7 +469,7 @@ td {
   position: absolute;
   width: 600px;
   height: 180px;
-  border: 2px solid #8ba88e;
+  border: 2px solid #8ba7cc;
   border-radius: 50%;
   left: -60px;
   bottom: -70px;
@@ -742,7 +742,7 @@ td {
   background: #e6d4bc;
 }
 .life-gallery figure:nth-child(3) .media-placeholder {
-  background: #d7dfc6;
+  background: #d7e3f3;
 }
 .life-gallery .media-label {
   font-size: 21px;
@@ -762,7 +762,7 @@ td {
 }
 .enrollment-cta .eyebrow {
   justify-content: center;
-  color: #d6dcca;
+  color: #d6e1f0;
 }
 .enrollment-cta h2 {
   font-family: var(--font-display);
@@ -775,7 +775,7 @@ td {
   color: #efd0a7;
 }
 .enrollment-cta p {
-  color: #dee5da;
+  color: #dee8f5;
 }
 .enrollment-cta .actions {
   justify-content: center;
@@ -789,7 +789,7 @@ td {
   background: #e8d9be;
 }
 .outline-light {
-  border: 1px solid #c1d2c6;
+  border: 1px solid #c1d2e8;
   background: transparent;
   color: white;
 }
@@ -803,12 +803,12 @@ td {
   min-height: 340px;
   border-radius: 12px;
   overflow: hidden;
-  background: #dfe5d6;
+  background: #dfe8f5;
 }
 .map-road {
   position: absolute;
   background: #f8f6eb;
-  border: 1px solid #d1d8c8;
+  border: 1px solid #d1deee;
   width: 140%;
   height: 30px;
   top: 45%;
@@ -836,7 +836,7 @@ td {
   color: white;
   padding: 20px;
   border-radius: 12px;
-  box-shadow: 0 5px 20px #183c3420;
+  box-shadow: 0 5px 20px #183c6820;
 }
 .map-pin span {
   font-size: 11px;
@@ -851,7 +851,7 @@ td {
   border-radius: 4px;
 }
 .public-footer {
-  background: #eaece2;
+  background: #e8eef6;
   padding: 45px 6% 22px;
   display: flex;
   flex-wrap: wrap;
@@ -871,7 +871,7 @@ td {
 }
 .footer-bottom {
   width: 100%;
-  border-top: 1px solid #ccd4c9;
+  border-top: 1px solid #ccd9ea;
   padding-top: 20px;
   display: flex;
   justify-content: space-between;
@@ -1443,7 +1443,7 @@ td {
   transition: box-shadow 0.2s;
 }
 .class-card:hover {
-  box-shadow: 0 6px 20px #234c4010;
+  box-shadow: 0 6px 20px #24549a10;
   border-color: #91a68f;
 }
 .class-icon {
@@ -1452,7 +1452,7 @@ td {
   width: 45px;
   height: 45px;
   border-radius: 12px;
-  background: #eaf0e1;
+  background: #e8eff9;
   margin-bottom: 26px;
 }
 .class-card > .pill {
@@ -1484,7 +1484,7 @@ td {
   grid-template-columns: repeat(4, 1fr);
   gap: 8px;
   padding: 6px;
-  background: #e7ece2;
+  background: #e7eef7;
   border-radius: 10px;
   margin-bottom: 22px;
   max-width: 720px;
@@ -1625,14 +1625,14 @@ td {
   border: 1px solid transparent;
 }
 .calendar-day:hover {
-  background: #e1eadc;
+  background: #e1eafa;
 }
 .calendar-day small {
   font-size: 9px;
   min-height: 14px;
 }
 .calendar-day.recorded {
-  background: #dfebda;
+  background: #dfebfa;
 }
 .calendar-day.today {
   border-color: var(--primary);
@@ -1712,7 +1712,7 @@ td {
   min-height: 48px;
 }
 .attendance-options .checked {
-  background: #e3eddc;
+  background: #e3edfa;
   border-color: #6a8c5e;
 }
 .attendance-options .checked.absent {
@@ -1989,7 +1989,7 @@ td {
 }
 .associations .row {
   padding: 10px;
-  background: #f3f6ef;
+  background: #f0f5fb;
   border-radius: 7px;
   font-size: 12px;
 }
@@ -2024,7 +2024,7 @@ td {
   line-height: 1.14;
 }
 .login-intro p {
-  color: #d4dfd1;
+  color: #d4e0f0;
   font-size: 15px;
 }
 .login-intro > .wordmark {
@@ -2136,7 +2136,7 @@ td {
     top: 85px;
     padding: 25px;
     background: var(--background);
-    box-shadow: 0 10px 20px #1f413318;
+    box-shadow: 0 10px 20px #1f416d18;
   }
   .public-header nav.open {
     display: grid;
@@ -2252,7 +2252,7 @@ td {
     display: none;
     top: 73px;
     width: min(310px, 100%);
-    box-shadow: 15px 0 40px #1d3c3520;
+    box-shadow: 15px 0 40px #1d3c6820;
   }
   .sidebar.open {
     display: flex;
@@ -2848,7 +2848,7 @@ td {
 .student-class-status {
   padding: 5px 8px;
   border-radius: 999px;
-  background: #edf5e9;
+  background: #edf4fc;
   color: #32633f;
   font-size: 10px;
   font-weight: 700;
@@ -3199,7 +3199,7 @@ td {
 .admin-classes-panel .secondary:active,
 .admin-students-panel .secondary:hover,
 .admin-students-panel .secondary:active {
-  background: #f3f5f0;
+  background: #eff4fb;
 }
 
 .admin-students-panel .term-tabs button[aria-pressed="true"]:hover,
@@ -3269,16 +3269,16 @@ td {
    Portal do Professor — identidade Escola Peralta
    ========================================================= */
 .portal {
-  --primary: #234c40;
-  --secondary: #e8efe4;
+  --primary: #24549a;
+  --secondary: #e7eef9;
   --accent: #b95739;
   --background: #f5f4ee;
-  --foreground: #263e35;
-  --muted: #657168;
-  --border: #d9ded5;
+  --foreground: #203650;
+  --muted: #596b82;
+  --border: #d9e2ef;
   --surface: #fffefb;
   background:
-    radial-gradient(circle at 82% 8%, rgb(222 231 215 / 52%), transparent 24rem),
+    radial-gradient(circle at 82% 8%, rgb(222 233 249 / 52%), transparent 24rem),
     linear-gradient(180deg, #f7f7f2 0%, #f3f1ea 100%);
 }
 
@@ -3296,7 +3296,7 @@ td {
   place-items: center;
   flex: 0 0 auto;
   overflow: hidden;
-  border: 1px solid rgb(35 76 64 / 12%);
+  border: 1px solid rgb(36 84 154 / 12%);
   border-radius: 50%;
   background: #fff;
   box-shadow: 0 7px 18px rgb(34 61 49 / 9%);
@@ -3353,7 +3353,7 @@ td {
   width: 258px;
   padding: 28px 20px 22px;
   background: rgb(255 254 250 / 96%);
-  border-right: 1px solid rgb(35 76 64 / 10%);
+  border-right: 1px solid rgb(36 84 154 / 10%);
   box-shadow: 10px 0 34px rgb(48 67 57 / 3%);
 }
 
@@ -3374,13 +3374,13 @@ td {
 
 .sidebar-nav-heading .eyebrow {
   margin: 0;
-  color: #425c51;
+  color: #405b80;
   font-size: 9px;
   letter-spacing: 1.45px;
 }
 
 .sidebar-nav-heading small {
-  color: #879088;
+  color: #77869a;
   font-size: 10px;
 }
 
@@ -3394,7 +3394,7 @@ td {
   padding: 7px 10px;
   border: 1px solid transparent;
   border-radius: 12px;
-  color: #657168;
+  color: #596b82;
   font-size: 13px;
   font-weight: 550;
   transition:
@@ -3406,13 +3406,13 @@ td {
 
 .sidebar nav a:hover {
   transform: translateX(2px);
-  background: #f1f3ed;
+  background: #f0f4fa;
   color: var(--foreground);
 }
 
 .sidebar nav a.selected {
-  background: #e9efe4;
-  border-color: #dde7d7;
+  background: #e4edf9;
+  border-color: #d8e5f6;
   color: var(--primary);
   box-shadow: inset 3px 0 0 #b95739;
 }
@@ -3424,8 +3424,8 @@ td {
   place-items: center;
   flex: 0 0 auto;
   border-radius: 9px;
-  color: #66766d;
-  background: #f3f4ef;
+  color: #60748f;
+  background: #f0f4fa;
   transition:
     background 160ms ease,
     color 160ms ease,
@@ -3444,7 +3444,7 @@ td {
 .sidebar-bottom {
   gap: 12px;
   padding: 18px 8px 0;
-  border-top-color: rgb(35 76 64 / 10%);
+  border-top-color: rgb(36 84 154 / 10%);
 }
 
 .sidebar-profile {
@@ -3454,7 +3454,7 @@ td {
   align-items: center;
   padding: 10px;
   border-radius: 12px;
-  background: #f5f5ef;
+  background: #f1f5fa;
 }
 
 .sidebar-profile .avatar {
@@ -3511,7 +3511,7 @@ td {
 .portal .stats > div,
 .portal .class-card,
 .portal .class-overview-card {
-  border-color: rgb(35 76 64 / 12%);
+  border-color: rgb(36 84 154 / 12%);
   box-shadow: 0 10px 28px rgb(52 72 61 / 4%);
 }
 
@@ -3520,8 +3520,8 @@ td {
 }
 
 .portal .pill {
-  background: #e8eee3;
-  color: #40594e;
+  background: #e6eef9;
+  color: #38567c;
 }
 
 .portal-menu-backdrop {
@@ -3530,13 +3530,13 @@ td {
 
 /* Login */
 .login-page {
-  --primary: #234c40;
-  --secondary: #e8efe4;
+  --primary: #24549a;
+  --secondary: #e7eef9;
   --accent: #b95739;
   --background: #f5f3ec;
-  --foreground: #263e35;
-  --muted: #667168;
-  --border: #d9ded5;
+  --foreground: #203650;
+  --muted: #596b82;
+  --border: #d9e2ef;
   min-height: 100dvh;
   grid-template-columns: minmax(440px, 1.08fr) minmax(430px, 0.92fr);
   background: #f5f3ec;
@@ -3548,7 +3548,7 @@ td {
   overflow: hidden;
   min-height: 100dvh;
   padding: 48px clamp(38px, 6vw, 92px);
-  background: #234c40;
+  background: #24549a;
   color: #fff;
 }
 
@@ -3571,8 +3571,8 @@ td {
 .login-intro-overlay {
   z-index: -1;
   background:
-    linear-gradient(180deg, rgb(25 55 44 / 72%) 0%, rgb(25 55 44 / 46%) 42%, rgb(21 48 38 / 82%) 100%),
-    linear-gradient(90deg, rgb(26 58 46 / 30%), transparent 70%);
+    linear-gradient(180deg, rgb(22 52 99 / 72%) 0%, rgb(22 52 99 / 46%) 42%, rgb(17 40 82 / 82%) 100%),
+    linear-gradient(90deg, rgb(25 58 108 / 30%), transparent 70%);
 }
 
 .login-brand-link {
@@ -3630,7 +3630,7 @@ td {
   align-items: center;
   padding: 70px clamp(32px, 6vw, 88px);
   background:
-    radial-gradient(circle at 100% 0%, #e6ece0 0%, transparent 22rem),
+    radial-gradient(circle at 100% 0%, #e0eafa 0%, transparent 22rem),
     #f7f6f1;
 }
 
@@ -3644,7 +3644,7 @@ td {
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  color: #5c6a61;
+  color: #52677f;
   font-size: 12px;
 }
 
@@ -3656,7 +3656,7 @@ td {
   width: min(470px, 100%);
   margin: 0 auto;
   padding: 38px;
-  border: 1px solid rgb(35 76 64 / 12%);
+  border: 1px solid rgb(36 84 154 / 12%);
   border-radius: 24px;
   background: rgb(255 255 252 / 94%);
   box-shadow: 0 24px 70px rgb(50 69 59 / 10%);
@@ -3669,7 +3669,7 @@ td {
 
 .login-card > .eyebrow {
   margin-bottom: 11px;
-  color: #6e7b73;
+  color: #64758b;
 }
 
 .login-card h2 {
@@ -3689,13 +3689,13 @@ td {
 
 .login-card label {
   gap: 7px;
-  color: #334b40;
+  color: #304a6a;
   font-size: 13px;
 }
 
 .login-card input {
   min-height: 50px;
-  border-color: #bdc8be;
+  border-color: #b9c9df;
   border-radius: 11px;
   background: #fff;
   transition:
@@ -3704,8 +3704,8 @@ td {
 }
 
 .login-card input:focus {
-  border-color: #5e7d6d;
-  box-shadow: 0 0 0 4px rgb(35 76 64 / 8%);
+  border-color: #587ba9;
+  box-shadow: 0 0 0 4px rgb(36 84 154 / 8%);
   outline: none;
 }
 
@@ -3714,11 +3714,11 @@ td {
   margin-top: 3px;
   border-radius: 11px;
   background: var(--primary);
-  box-shadow: 0 10px 22px rgb(35 76 64 / 16%);
+  box-shadow: 0 10px 22px rgb(36 84 154 / 16%);
 }
 
 .login-card form > button:hover {
-  background: #2d5b4d;
+  background: #3266ac;
 }
 
 .login-card form > .small {
@@ -3728,10 +3728,10 @@ td {
 
 .login-status {
   padding: 11px 13px;
-  border: 1px solid #dfe6d9;
+  border: 1px solid #dce6f4;
   border-radius: 10px;
-  background: #f1f5ed;
-  color: #40594e;
+  background: #eff5fc;
+  color: #38567c;
   font-size: 12px;
 }
 
@@ -3742,12 +3742,12 @@ td {
   margin-top: 24px;
   padding-top: 19px;
   border-top: 1px solid var(--border);
-  color: #738077;
+  color: #65778e;
   font-size: 11px;
 }
 
 .login-security-note svg {
-  color: #547365;
+  color: #4b6d99;
 }
 
 /* Início do portal */
@@ -3760,11 +3760,11 @@ td {
   gap: 28px;
   margin-bottom: 24px;
   padding: 32px 34px;
-  border: 1px solid rgb(35 76 64 / 11%);
+  border: 1px solid rgb(36 84 154 / 11%);
   border-radius: 24px;
   background:
     radial-gradient(circle at 92% 16%, rgb(185 87 57 / 9%), transparent 10rem),
-    linear-gradient(135deg, #edf2e8 0%, #f7f3e7 100%);
+    linear-gradient(135deg, #e7effb 0%, #f7f3e7 100%);
 }
 
 .dashboard-welcome::after {
@@ -3774,7 +3774,7 @@ td {
   bottom: -110px;
   width: 240px;
   height: 240px;
-  border: 1px solid rgb(35 76 64 / 8%);
+  border: 1px solid rgb(36 84 154 / 8%);
   border-radius: 50%;
 }
 
@@ -3785,7 +3785,7 @@ td {
 
 .dashboard-welcome-copy .eyebrow {
   margin-bottom: 10px;
-  color: #627468;
+  color: #536b89;
 }
 
 .dashboard-welcome h1 {
@@ -3812,10 +3812,10 @@ td {
   justify-items: center;
   gap: 8px;
   padding: 17px;
-  border: 1px solid rgb(35 76 64 / 10%);
+  border: 1px solid rgb(36 84 154 / 10%);
   border-radius: 20px;
   background: rgb(255 255 252 / 72%);
-  box-shadow: 0 14px 30px rgb(35 76 64 / 6%);
+  box-shadow: 0 14px 30px rgb(36 84 154 / 6%);
 }
 
 .dashboard-welcome-brand img {
@@ -3826,7 +3826,7 @@ td {
 }
 
 .dashboard-welcome-brand span {
-  color: #51665a;
+  color: #486381;
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 0.08em;
@@ -3859,8 +3859,8 @@ td {
   padding: 9px;
   box-sizing: content-box;
   border-radius: 11px;
-  background: #edf2e8;
-  color: #567564;
+  background: #e7effb;
+  color: #4d71a1;
 }
 
 .portal .stats strong {
@@ -3889,12 +3889,12 @@ td {
 
 .portal .class-card:hover {
   transform: translateY(-3px);
-  border-color: #cbd8c8;
-  box-shadow: 0 15px 35px rgb(35 76 64 / 7%);
+  border-color: #c5d6ec;
+  box-shadow: 0 15px 35px rgb(36 84 154 / 7%);
 }
 
 .portal .class-icon {
-  background: #e9efe4;
+  background: #e4edf9;
   color: var(--primary);
 }
 
@@ -3943,12 +3943,12 @@ td {
     padding: 8px;
     border: 1px solid var(--border);
     border-radius: 11px;
-    background: #f4f5ef;
+    background: #eef3fa;
     color: var(--primary);
   }
 
   .mobile-menu-button:hover {
-    background: #f4f5ef;
+    background: #eef3fa;
   }
 
   .sidebar {
@@ -4161,3 +4161,10 @@ td {
 .peralta-loading-dots i:nth-child(3) { background: #32724f; animation-delay: .28s; }
 @keyframes peralta-loading-hop { 0%, 60%, 100% { transform: translateY(0); } 30% { transform: translateY(-7px); } }
 @media (prefers-reduced-motion: reduce) { .peralta-loading-dots i { animation: none; } }
+
+/* Blue institutional controls; retain semantic success and error indicators. */
+.portal, .login-page { color: var(--foreground); }
+
+.portal .secondary:hover { background-color: #e0eaf8; color: #24549a; }
+.portal .sidebar nav a.selected { box-shadow: inset 3px 0 0 #24549a; }
+.portal .dashboard-welcome { background: linear-gradient(135deg,#e7effb,#fff8e7); }
