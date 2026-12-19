@@ -1,12 +1,19 @@
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import { useResource } from "@/shared/hooks/use-resource";
 import { QueryState } from "@/shared/components/query-state";
 import { db } from "@/shared/supabase/client";
 import { useAuth } from "@/features/auth/auth-context";
 import { todayRecife } from "@/shared/academic/utils";
-import { ArrowUpRight, BookOpen, CheckCircle, Clock, Search } from "lucide-react";
-import { useState } from "react";
+import {
+  ArrowUpRight,
+  BookOpen,
+  CheckCircle,
+  Clock,
+  Search,
+} from "lucide-react";
 import { school } from "@/config/school-config";
+
 async function loadDashboard() {
   const client = db();
   const [{ data: classes, error }, { data: sessions, error: sessionError }] =
@@ -25,11 +32,13 @@ async function loadDashboard() {
     throw new Error("Não foi possível carregar suas turmas.");
   return { classes, sessions };
 }
+
 export default function Dashboard() {
   const { profile } = useAuth();
   const [classQuery, setClassQuery] = useState("");
   const resource = useResource(`dashboard:${profile!.id}`, loadDashboard);
   if (!resource.data || resource.error) return <QueryState {...resource} />;
+
   const { classes, sessions } = resource.data;
   const active = classes?.filter((c) => c.active) || [];
   const current = active.filter(
@@ -38,6 +47,13 @@ export default function Dashboard() {
   const done = current.filter((c) =>
     sessions?.some((s) => s.class_id === c.id),
   ).length;
+  const normalizedClassQuery = classQuery.trim().toLocaleLowerCase("pt-BR");
+  const visibleClasses = (classes ?? []).filter((c) =>
+    `${c.name} ${c.grade_level} ${c.shift} ${c.school_year}`
+      .toLocaleLowerCase("pt-BR")
+      .includes(normalizedClassQuery),
+  );
+
   return (
     <>
       <section className="dashboard-welcome">
@@ -63,6 +79,7 @@ export default function Dashboard() {
           <span>Escola Peralta</span>
         </div>
       </section>
+
       <div className="stats">
         <div>
           <BookOpen />
@@ -84,6 +101,7 @@ export default function Dashboard() {
         *Sem calendário de dias letivos configurado; este indicador não
         representa atraso.
       </p>
+
       <div className="actions dashboard-shortcuts">
         <Link className="secondary button" to="/portal/calendario">
           Chamadas recentes →
@@ -92,6 +110,7 @@ export default function Dashboard() {
           Meu perfil →
         </Link>
       </div>
+
       <section id="turmas">
         <div className="page-heading dashboard-classes-heading">
           <div>
@@ -118,24 +137,10 @@ export default function Dashboard() {
             </label>
           )}
         </div>
-          <div>
-            <h2>
-              {profile!.role === "admin" ? "Turmas da escola" : "Minhas turmas"}
-            </h2>
-            {profile!.role === "teacher" && (
-              <p className="muted small">
-                As turmas são cadastradas pela direção e aparecem aqui quando
-                você for vinculado a elas.
-              </p>
-            )}
-          </div>
-        </div>
+
         <div className="class-grid">
           {visibleClasses.map((c) => (
-            <article
-              className="class-card"
-              key={c.id}
-            >
+            <article className="class-card" key={c.id}>
               <span className="class-icon">
                 <BookOpen />
               </span>
@@ -163,6 +168,7 @@ export default function Dashboard() {
             </article>
           ))}
         </div>
+
         {!classes?.length && (
           <div className="empty">
             <BookOpen />
