@@ -7,6 +7,7 @@ const Login = lazy(() => import("@/pages/Login"));
 const Dashboard = lazy(() => import("@/pages/Dashboard"));
 const ClassPage = lazy(() => import("@/pages/ClassPage"));
 const Calendar = lazy(() => import("@/pages/Calendar"));
+const StudentsDirectory = lazy(() => import("@/pages/StudentsDirectory"));
 const Profile = lazy(() => import("@/pages/Profile"));
 const Admin = lazy(() => import("@/pages/Admin"));
 const Denied = lazy(() => import("@/pages/Denied"));
@@ -23,6 +24,7 @@ export default function PortalRoutes() {
             <Route path="turmas" element={<Dashboard />} />
             <Route path="turmas/:id" element={<ClassPage />} />
             <Route path="calendario" element={<Calendar />} />
+            <Route path="alunos" element={<StudentsDirectory />} />
             <Route path="perfil" element={<Profile />} />
             <Route element={<AdminRoute />}>
               <Route path="admin" element={<Admin />} />
