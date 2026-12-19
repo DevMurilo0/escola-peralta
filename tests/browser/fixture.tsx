@@ -1,41 +1,64 @@
-import { BrowserRouter } from "react-router-dom";
+import { BrowserRouter, Route, Routes, useParams } from "react-router-dom";
 import { createRoot } from "react-dom/client";
 import { PortalShell } from "@/components/portal-shell";
 import { ClassWorkspace } from "@/features/classes/class-workspace";
-import { todayRecife } from "@/shared/academic/utils";
-const today = todayRecife();
-const enrollments = ["Alice Exemplo", "Bruno Exemplo", "Clara Exemplo"].map(
-  (full_name, i) => ({
-    id: `e${i}`,
-    student_id: `10000000-0000-4000-8000-00000000000${i + 1}`,
-    status: "active",
-    students: {
-      id: `10000000-0000-4000-8000-00000000000${i + 1}`,
-      full_name,
-      birth_date: "2018-03-15",
-      active: true,
-    },
-  }),
-);
+import Dashboard from "@/pages/Dashboard";
+import Calendar from "@/pages/Calendar";
+import StudentsDirectory from "@/pages/StudentsDirectory";
+import { fixtureClasses, fixtureSessions } from "./fixture-data";
+
+function ClassFixture() {
+  const { id } = useParams();
+  const schoolClass =
+    fixtureClasses.find((item) => item.id === id) ?? fixtureClasses[0];
+  const enrollments = schoolClass.enrollments;
+  const sessions = fixtureSessions.filter(
+    (session) => session.class_id === schoolClass.id,
+  );
+
+  return (
+    <ClassWorkspace
+      schoolClass={schoolClass}
+      enrollments={enrollments}
+      grades={[]}
+      sessions={sessions}
+      minimum={6}
+      teachers="Ana Oliveira (Teste)"
+      canManage
+    />
+  );
+}
+
+function Destination({ title }: { title: string }) {
+  return (
+    <section className="panel">
+      <h1>{title}</h1>
+    </section>
+  );
+}
+
+function FixtureRoutes() {
+  return (
+    <PortalShell name="Ana Oliveira (Teste)" admin>
+      <Routes>
+        <Route path="/" element={<ClassFixture />} />
+        <Route path="/dashboard" element={<Dashboard />} />
+        <Route path="/portal" element={<Dashboard />} />
+        <Route path="/portal/turmas" element={<Dashboard />} />
+        <Route path="/portal/turmas/:id" element={<ClassFixture />} />
+        <Route path="/portal/alunos" element={<StudentsDirectory />} />
+        <Route path="/portal/calendario" element={<Calendar />} />
+        <Route path="/portal/perfil" element={<Destination title="Perfil" />} />
+        <Route path="/portal/admin" element={<Destination title="Administração" />} />
+        <Route path="/portal/login" element={<Destination title="Acesso ao portal" />} />
+        <Route path="*" element={<Destination title="Página não encontrada" />} />
+      </Routes>
+    </PortalShell>
+  );
+}
+
 createRoot(document.getElementById("root")!).render(
   <BrowserRouter>
-    <PortalShell name="Ana Oliveira (Teste)" admin={true}>
-      <ClassWorkspace
-        schoolClass={{
-          id: "20000000-0000-4000-8000-000000000001",
-          name: "3º Ano A",
-          grade_level: "3º Ano",
-          shift: "Manhã",
-          school_year: Number(today.slice(0, 4)),
-          active: true,
-        }}
-        enrollments={enrollments}
-        grades={[]}
-        sessions={[]}
-        minimum={6}
-        teachers="Ana Oliveira (Teste)"
-        canManage
-      />
-    </PortalShell>
+    <FixtureRoutes />
   </BrowserRouter>,
 );
