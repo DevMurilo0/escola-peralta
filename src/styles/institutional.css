@@ -3132,3 +3132,20 @@
   .institutional .hero-kite { top: 8px; right: 20px; }
   .institutional .hero-facts { top: 6px; }
 }
+
+/* Espaçamento localizado e transição contínua da assinatura ao rolar. */
+.institutional .hero-actions { position: relative; top: 10px; }
+.institutional .hero-facts { top: 26px; }
+.institutional .site-nav {
+  transition: height 360ms cubic-bezier(.22,1,.36,1), box-shadow 360ms ease;
+}
+.institutional .brand-signature img {
+  transition: width 360ms cubic-bezier(.22,1,.36,1), height 360ms cubic-bezier(.22,1,.36,1);
+}
+@media (max-width: 600px), (max-height: 650px) {
+  .institutional .hero-actions { top: 5px; }
+  .institutional .hero-facts { top: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .institutional .site-nav, .institutional .brand-signature img { transition: none; }
+}
