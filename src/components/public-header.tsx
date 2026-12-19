@@ -1,7 +1,8 @@
 import { Link } from "react-router-dom";
 import { useEffect, useRef, useState } from "react";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, School, Lightbulb, BookOpen, Pencil, Blocks, Sparkles, MapPin } from "lucide-react";
 
+const menuIcons = [School, Lightbulb, BookOpen, Pencil, Blocks, Sparkles, MapPin];
 const links = [
   ["escola", "A Escola"],
   ["proposta", "Proposta"],
@@ -24,8 +25,11 @@ export function PublicHeader() {
   }, []);
   useEffect(() => {
     if (!open) return;
-    const previous = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
+    const onOutside = (event: PointerEvent) => {
+      const target = event.target as Node;
+      if (!nav.current?.contains(target) && !toggle.current?.contains(target)) setOpen(false);
+    };
+    document.addEventListener("pointerdown", onOutside);
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
         setOpen(false);
@@ -56,7 +60,7 @@ export function PublicHeader() {
     document.addEventListener("keydown", onKey);
     desktop.addEventListener("change", onResize);
     return () => {
-      document.body.style.overflow = previous;
+      document.removeEventListener("pointerdown", onOutside);
       document.removeEventListener("keydown", onKey);
       desktop.removeEventListener("change", onResize);
     };
@@ -100,7 +104,9 @@ export function PublicHeader() {
         className={open ? "is-open" : ""}
         aria-label="Navegação principal"
       >
-        {links.map(([id, label], i) => (
+        {links.map(([id, label], i) => {
+          const Icon = menuIcons[i];
+          return (
           <a
             href={`#${id}`}
             key={id}
@@ -114,11 +120,11 @@ export function PublicHeader() {
             }}
           >
             <span className="mobile-nav-number" aria-hidden="true">
-              0{i + 1}
+              <Icon size={17} strokeWidth={2} />
             </span>
             {label}
           </a>
-        ))}
+        ); })}
         <Link
           className="site-button nav-portal"
           to="/portal/login"
