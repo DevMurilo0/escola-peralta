@@ -3119,3 +3119,16 @@
   .institutional .hero-edge { height: 20px; }
   .institutional .hero-facts { gap: 5px 12px; margin-top: 10px; }
 }
+
+/* Mantém a pipa dentro do papel e desloca somente os dados escolares. */
+.institutional .hero-kite {
+  top: 12px;
+  right: 24px;
+  --doodle-turn: 0deg;
+  animation: none;
+}
+.institutional .hero-facts { position: relative; top: 12px; }
+@media (max-width: 600px) {
+  .institutional .hero-kite { top: 8px; right: 20px; }
+  .institutional .hero-facts { top: 6px; }
+}
