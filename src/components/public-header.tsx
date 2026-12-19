@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { useEffect, useRef, useState } from "react";
-import { Menu, X, ArrowUpRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 
 const links = [
   ["escola", "A Escola"],
@@ -88,9 +88,11 @@ export function PublicHeader() {
         aria-label={open ? "Fechar menu" : "Abrir menu"}
         aria-expanded={open}
         aria-controls="institutional-navigation"
-        onClick={() => setOpen(!open)}
+        type="button"
+        onClick={() => setOpen((value) => !value)}
       >
-        {open ? <X /> : <Menu />}
+        <span className="menu-pencil-icon" aria-hidden="true"><i /><i /></span>
+        <span aria-hidden="true">{open ? "Fechar" : "Menu"}</span>
       </button>
       <nav
         id="institutional-navigation"

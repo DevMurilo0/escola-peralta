@@ -51,6 +51,9 @@ export function SiteMotion({
 
     const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
     const coarsePointer = matchMedia("(pointer: coarse)");
+    const compact = matchMedia("(max-width: 800px), (pointer: coarse)");
+    const heroScene = container.querySelector<HTMLElement>(".opening-scene");
+    const parallaxElements = Array.from(container.querySelectorAll<HTMLElement>("[data-parallax]"));
     let observer: IntersectionObserver | undefined;
     let frame = 0;
     let disposed = false;
@@ -76,7 +79,9 @@ export function SiteMotion({
           : kind === "clip-right"
             ? "inset(0 0 0 100%)"
             : "inset(0 0 100% 0)";
-      const frames: Keyframe[] = element.classList.contains("pencil-line")
+      const frames: Keyframe[] = compact.matches
+        ? [{ opacity: 0, translate: "0 8px" }, { opacity: 1, translate: "0 0" }]
+        : element.classList.contains("pencil-line")
         ? [{ clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0)" }]
         : kind === "doodle"
           ? [
@@ -108,12 +113,12 @@ export function SiteMotion({
       let animation: Animation;
       try {
         animation = element.animate(frames, {
-          duration: hero
+          duration: compact.matches ? 320 : hero
             ? MOTION_TIMING.heroDuration
             : isPhoto
               ? MOTION_TIMING.imageDuration
               : MOTION_TIMING.scrollDuration,
-          delay,
+          delay: compact.matches ? Math.min(delay, 90) : delay,
           easing: "cubic-bezier(.22,1,.36,1)",
           // Preserva o primeiro frame durante o delay, sem esconder após terminar.
           fill: "backwards",
@@ -130,7 +135,7 @@ export function SiteMotion({
           element.dataset.motionState = "complete";
           if (disposed) return;
           const floating = element.querySelector<HTMLElement>("[data-float]");
-          if (!floating || paused || reducedMotion.matches) return;
+          if (!floating || paused || reducedMotion.matches || compact.matches) return;
           const drift = floating.animate(
             [
               { translate: "0 0", rotate: "0deg" },
@@ -147,10 +152,10 @@ export function SiteMotion({
 
     const updateScrollMotion = () => {
       frame = 0;
-      const hero = container.querySelector<HTMLElement>(".opening-scene");
+      const hero = heroScene;
       if (hero) {
         const distance = Math.max(innerHeight * 0.72, 1);
-        const progress = clamp(scrollY / distance, 0, 1);
+        const progress = compact.matches || paused || reducedMotion.matches ? 0 : clamp(scrollY / distance, 0, 1);
         hero.style.setProperty("--hero-scroll", progress.toFixed(3));
       }
 
@@ -159,9 +164,7 @@ export function SiteMotion({
         !reducedMotion.matches &&
         innerWidth > 800 &&
         !coarsePointer.matches;
-      container
-        .querySelectorAll<HTMLElement>("[data-parallax]")
-        .forEach((element) => {
+      parallaxElements.forEach((element) => {
           if (!allowParallax) {
             element.style.setProperty("--photo-parallax", "0px");
             return;
@@ -182,6 +185,7 @@ export function SiteMotion({
     };
 
     const requestScrollUpdate = () => {
+      if (compact.matches || paused || reducedMotion.matches) return;
       if (!frame) frame = requestAnimationFrame(updateScrollMotion);
     };
 
@@ -358,6 +362,7 @@ export function SiteMotion({
     addEventListener("scroll", requestScrollUpdate, { passive: true });
     addEventListener("resize", requestScrollUpdate, { passive: true });
     reducedMotion.addEventListener("change", startRevealSystem);
+    compact.addEventListener("change", startRevealSystem);
 
     return () => {
       disposed = true;
@@ -368,6 +373,7 @@ export function SiteMotion({
       removeEventListener("scroll", requestScrollUpdate);
       removeEventListener("resize", requestScrollUpdate);
       reducedMotion.removeEventListener("change", startRevealSystem);
+      compact.removeEventListener("change", startRevealSystem);
       cleanups.forEach((cleanup) => cleanup());
     };
   }, [paused]);
