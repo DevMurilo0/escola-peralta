@@ -4,6 +4,7 @@ import {
   House,
   BookOpen,
   CalendarDays,
+  Users,
   User,
   Settings,
   LogOut,
@@ -35,6 +36,7 @@ export function PortalShell({
     ["/portal", "Início", House],
     ["/portal/turmas", "Minhas turmas", BookOpen],
     ["/portal/calendario", "Calendário", CalendarDays],
+    ["/portal/alunos", "Alunos", Users],
     ["/portal/perfil", "Perfil", User],
     ...(admin ? [["/portal/admin", "Administração", Settings] as const] : []),
   ] as const;
@@ -69,7 +71,8 @@ export function PortalShell({
           {links.map(([href, label, Icon]) => {
             const selected =
               path === href ||
-              (href === "/portal/turmas" && path.startsWith("/portal/turmas/"));
+              (href === "/portal/turmas" && path.startsWith("/portal/turmas/")) ||
+              (href === "/portal/alunos" && path === "/portal/alunos");
 
             return (
               <Link
