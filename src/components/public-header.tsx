@@ -39,7 +39,7 @@ export function PublicHeader() {
         const items = [
           toggle.current,
           ...Array.from(
-            nav.current?.querySelectorAll<HTMLAnchorElement>("a") || [],
+            nav.current?.querySelectorAll<HTMLElement>("a, button") || [],
           ),
         ].filter(Boolean) as HTMLElement[];
         const first = items[0],
@@ -98,12 +98,17 @@ export function PublicHeader() {
         <span className="menu-pencil-icon" aria-hidden="true"><i /><i /></span>
         <span aria-hidden="true">{open ? "Fechar" : "Menu"}</span>
       </button>
+      <div className="menu-shade" aria-hidden="true" onClick={() => setOpen(false)} />
       <nav
         id="institutional-navigation"
         ref={nav}
         className={open ? "is-open" : ""}
         aria-label="Navegação principal"
       >
+        <div className="menu-welcome">
+          <div><small>Escola Peralta</small><strong>Vamos descobrir?</strong></div>
+          <button type="button" aria-label="Fechar navegação" onClick={() => { setOpen(false); toggle.current?.focus(); }}>×</button>
+        </div>
         {links.map(([id, label], i) => {
           const Icon = menuIcons[i];
           return (
