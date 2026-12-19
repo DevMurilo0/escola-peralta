@@ -2979,3 +2979,48 @@
   }
   .institutional .site-nav nav .mobile-nav-location { display: none; }
 }
+
+/* Assinatura da escola: selo editorial integrado à abertura. */
+.institutional .hero-school-signature {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 18px;
+  padding: 5px 20px 5px 8px;
+  border: 1px solid #2353a025;
+  border-radius: 26px 26px 26px 10px;
+  background: var(--sky);
+  color: var(--deep-blue);
+}
+.institutional .hero-school-signature img {
+  width: clamp(82px, 9vw, 124px);
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: contain;
+}
+.institutional .hero-school-signature span {
+  font: 600 15px/1.1 var(--body);
+}
+.institutional .hero-school-signature strong {
+  font: 700 clamp(27px, 3vw, 39px)/1.1 var(--display);
+}
+.institutional .hero-heading { padding-top: 24px; }
+@media (max-width: 600px) {
+  .institutional .hero-school-signature {
+    margin-bottom: 12px;
+    gap: 9px;
+    padding: 4px 16px 4px 6px;
+  }
+  .institutional .hero-school-signature img { width: 88px; }
+  .institutional .hero-heading { padding-top: 8px; }
+}
+@media (max-width: 1050px) {
+  .institutional .site-nav nav {
+    transform: translateX(100vw);
+    transition: transform 320ms cubic-bezier(.4,0,.6,1), opacity 260ms ease, visibility 0s linear 320ms;
+  }
+  .institutional .site-nav nav.is-open {
+    transform: translateX(0);
+    transition: transform 380ms cubic-bezier(.22,1,.36,1), opacity 240ms ease, visibility 0s;
+  }
+}
