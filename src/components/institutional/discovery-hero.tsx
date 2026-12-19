@@ -10,10 +10,6 @@ export function DiscoveryHero() {
     <section id="inicio" tabIndex={-1} className="opening-scene">
       <div className="section-wrap hero-layout">
         <div className="hero-heading">
-          <div className="hero-school-signature">
-            <img src="/images/brand/escola-peralta-logo-refinada.webp" alt="Escola Peralta" width={160} height={160} decoding="async" />
-            <span aria-hidden="true">Escola<br /><strong>Peralta</strong></span>
-          </div>
           <h1>
             <span className="hero-title-line">
               <span className="hero-line-ink">Um mundo de</span>
