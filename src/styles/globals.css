@@ -4129,3 +4129,35 @@ td {
     transform: none !important;
   }
 }
+
+/* Shared route and portal loading state. */
+.peralta-loading {
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: #e1ebf6;
+  color: #24549a;
+  font-family: "Peralta Body", Arial, sans-serif;
+  text-align: center;
+}
+.peralta-loading-card {
+  width: min(100%, 340px);
+  padding: 34px 20px 30px;
+  background: #fff8e7;
+  border-radius: 42% 28% 34% 24% / 13% 16% 12% 15%;
+  box-shadow: 0 5px 0 #edca57;
+}
+.peralta-loading-art { position: relative; width: 150px; margin: 0 auto 12px; }
+.peralta-loading-art img { display: block; margin: auto; object-fit: contain; }
+.peralta-loading-star, .peralta-loading-spark { position: absolute; font-size: 28px; line-height: 1; }
+.peralta-loading-star { top: 9px; left: 0; color: #b95739; transform: rotate(-15deg); }
+.peralta-loading-spark { bottom: 10px; right: 0; color: #32724f; }
+.peralta-loading-card strong { display: block; font: 700 27px/1.2 "Peralta Display", Arial, sans-serif; }
+.peralta-loading-card p { margin: 9px 0 20px; color: #40556c; font-size: 14px; }
+.peralta-loading-dots { display: flex; justify-content: center; gap: 9px; }
+.peralta-loading-dots i { width: 10px; height: 10px; border-radius: 50%; background: #24549a; animation: peralta-loading-hop 1s ease-in-out infinite; }
+.peralta-loading-dots i:nth-child(2) { background: #d6a72b; animation-delay: .14s; }
+.peralta-loading-dots i:nth-child(3) { background: #32724f; animation-delay: .28s; }
+@keyframes peralta-loading-hop { 0%, 60%, 100% { transform: translateY(0); } 30% { transform: translateY(-7px); } }
+@media (prefers-reduced-motion: reduce) { .peralta-loading-dots i { animation: none; } }
