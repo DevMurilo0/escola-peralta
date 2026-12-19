@@ -6,11 +6,15 @@ import { db } from "@/shared/supabase/client";
 import { useAuth } from "@/features/auth/auth-context";
 import { todayRecife } from "@/shared/academic/utils";
 import {
+  ArrowRight,
   ArrowUpRight,
   BookOpen,
+  Cake,
+  CalendarDays,
   CheckCircle,
   Clock,
   Search,
+  Users,
 } from "lucide-react";
 import { school } from "@/config/school-config";
 
@@ -20,12 +24,14 @@ async function loadDashboard() {
     await Promise.all([
       client
         .from("classes")
-        .select("*,enrollments(id,status),teacher_classes(teacher_id,can_manage_students)")
+        .select(
+          "*,enrollments(id,status,students(id,full_name,birth_date,active)),teacher_classes(teacher_id,can_manage_students)",
+        )
         .order("school_year", { ascending: false })
         .order("name"),
       client
         .from("attendance_sessions")
-        .select("class_id")
+        .select("class_id,attendance_records(student_id,status)")
         .eq("date", todayRecife()),
     ]);
   if (error || sessionError)
@@ -40,16 +46,56 @@ export default function Dashboard() {
   if (!resource.data || resource.error) return <QueryState {...resource} />;
 
   const { classes, sessions } = resource.data;
+  const today = todayRecife();
   const active = classes?.filter((c) => c.active) || [];
-  const current = active.filter(
-    (c) => c.school_year === Number(todayRecife().slice(0, 4)),
+  const current = active.filter((c) => c.school_year === Number(today.slice(0, 4)));
+  const currentClassIds = new Set(current.map((schoolClass) => schoolClass.id));
+  const todaySessions = (sessions ?? []).filter((session) =>
+    currentClassIds.has(session.class_id),
   );
-  const done = current.filter((c) =>
-    sessions?.some((s) => s.class_id === c.id),
+  const completedClassIds = new Set(todaySessions.map((session) => session.class_id));
+  const totalStudents = current
+    .flatMap((schoolClass) => schoolClass.enrollments ?? [])
+    .filter((enrollment) => enrollment.status === "active").length;
+  const attendanceRecords = todaySessions.flatMap(
+    (session) => session.attendance_records ?? [],
+  );
+  const presentCount = attendanceRecords.filter(
+    (record) => record.status === "present",
   ).length;
+  const attendanceRate = attendanceRecords.length
+    ? `${Math.round((presentCount / attendanceRecords.length) * 100)}%`
+    : "—";
+  const pendingClasses = Math.max(current.length - completedClassIds.size, 0);
+  const attendanceDestination =
+    current.length === 1 ? `/portal/turmas/${current[0].id}` : "/portal/turmas";
+  const attendanceAction =
+    current.length === 1 ? "Abrir turma para chamada" : "Escolher turma para chamada";
+
+  const birthdays = new Map<
+    string,
+    { id: string; name: string; className: string }
+  >();
+  for (const schoolClass of current) {
+    for (const enrollment of schoolClass.enrollments ?? []) {
+      const student = enrollment.students;
+      if (
+        enrollment.status === "active" &&
+        student?.active &&
+        student.birth_date.slice(5) === today.slice(5)
+      ) {
+        birthdays.set(student.id, {
+          id: student.id,
+          name: student.full_name,
+          className: schoolClass.name,
+        });
+      }
+    }
+  }
+
   const normalizedClassQuery = classQuery.trim().toLocaleLowerCase("pt-BR");
-  const visibleClasses = (classes ?? []).filter((c) =>
-    `${c.name} ${c.grade_level} ${c.shift} ${c.school_year}`
+  const visibleClasses = (classes ?? []).filter((schoolClass) =>
+    `${schoolClass.name} ${schoolClass.grade_level} ${schoolClass.shift} ${schoolClass.school_year}`
       .toLocaleLowerCase("pt-BR")
       .includes(normalizedClassQuery),
   );
@@ -70,8 +116,11 @@ export default function Dashboard() {
               timeZone: "America/Recife",
             }).format(new Date())}
           </span>
-          <Link className="button dashboard-attendance-link" to="/portal/turmas">
-            Ir para minhas turmas <ArrowUpRight size={16} />
+          <Link
+            className="button dashboard-attendance-link"
+            to={attendanceDestination}
+          >
+            {attendanceAction} <ArrowRight size={17} />
           </Link>
         </div>
         <div className="dashboard-welcome-brand" aria-hidden="true">
@@ -80,27 +129,65 @@ export default function Dashboard() {
         </div>
       </section>
 
-      <div className="stats">
+      <div className="stats dashboard-stats">
         <div>
           <BookOpen />
           <strong>{active.length}</strong>
           <span>Turmas ativas</span>
+          <small>No espaço docente</small>
+        </div>
+        <div>
+          <Users />
+          <strong>{totalStudents}</strong>
+          <span>Alunos acompanhados</span>
+          <small>Matrículas ativas neste ano</small>
+        </div>
+        <div>
+          <CalendarDays />
+          <strong>{completedClassIds.size}</strong>
+          <span>Chamadas de hoje</span>
+          <small>{pendingClasses} turma(s) sem chamada</small>
         </div>
         <div>
           <CheckCircle />
-          <strong>{done}</strong>
-          <span>Chamadas de hoje</span>
-        </div>
-        <div>
-          <Clock />
-          <strong>{current.length - done}</strong>
-          <span>Turmas sem chamada hoje*</span>
+          <strong>{attendanceRate}</strong>
+          <span>Frequência do dia</span>
+          <small>
+            {attendanceRecords.length
+              ? `${presentCount} presentes entre ${attendanceRecords.length} registros`
+              : "Nenhum registro até agora"}
+          </small>
         </div>
       </div>
-      <p className="small muted">
-        *Sem calendário de dias letivos configurado; este indicador não
-        representa atraso.
-      </p>
+
+      {birthdays.size > 0 && (
+        <section className="dashboard-birthday-panel" aria-label="Aniversariantes de hoje">
+          <span className="dashboard-birthday-icon">
+            <Cake size={23} aria-hidden="true" />
+          </span>
+          <div className="dashboard-birthday-copy">
+            <span className="eyebrow">HOJE NA PERALTA</span>
+            <h2>
+              {birthdays.size === 1
+                ? "Temos um aniversariante hoje!"
+                : `${birthdays.size} aniversariantes hoje!`}
+            </h2>
+            <p>
+              {[...birthdays.values()]
+                .slice(0, 3)
+                .map((student) => student.name)
+                .join(", ")}
+              {birthdays.size > 3 ? ` e mais ${birthdays.size - 3}` : ""}.
+            </p>
+          </div>
+          <Link
+            className="button secondary dashboard-birthday-link"
+            to="/portal/alunos?aniversarios=hoje"
+          >
+            Ver aniversariantes <ArrowUpRight size={16} />
+          </Link>
+        </section>
+      )}
 
       <div className="actions dashboard-shortcuts">
         <Link className="secondary button" to="/portal/calendario">
@@ -139,30 +226,41 @@ export default function Dashboard() {
         </div>
 
         <div className="class-grid">
-          {visibleClasses.map((c) => (
-            <article className="class-card" key={c.id}>
+          {visibleClasses.map((schoolClass) => (
+            <article className="class-card" key={schoolClass.id}>
               <span className="class-icon">
                 <BookOpen />
               </span>
               <span className="pill">
-                {c.school_year}
-                {!c.active ? " · Arquivada" : ""}
+                {schoolClass.school_year}
+                {!schoolClass.active ? " · Arquivada" : ""}
               </span>
-              <h3>{c.name}</h3>
+              <h3>{schoolClass.name}</h3>
               <p>
-                {c.grade_level} · {c.shift}
+                {schoolClass.grade_level} · {schoolClass.shift}
               </p>
-              <div className="row">
+              <div className="row class-card-enrollment">
                 <span>
                   {
-                    c.enrollments.filter(
-                      (e: { status: string }) => e.status === "active",
+                    schoolClass.enrollments.filter(
+                      (enrollment) => enrollment.status === "active",
                     ).length
                   }{" "}
                   alunos
                 </span>
-                <Link to={`/portal/turmas/${c.id}`} className="button secondary">
+              </div>
+              <div className="actions dashboard-class-actions">
+                <Link
+                  to={`/portal/turmas/${schoolClass.id}`}
+                  className="button secondary"
+                >
                   Acessar turma <ArrowUpRight size={16} />
+                </Link>
+                <Link
+                  to={`/portal/turmas/${schoolClass.id}?section=results`}
+                  className="button secondary"
+                >
+                  Resultado final
                 </Link>
               </div>
             </article>
