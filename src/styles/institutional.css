@@ -3033,3 +3033,11 @@
   .institutional .discovery-ribbon { gap: 6px; padding-block: 6px 14px; font-size: 14px; }
   .institutional .discovery-ribbon :where(.school-doodle,.peralta-flower) { width: 15px; }
 }
+
+/* Maior presença da marca sem aumentar a altura da primeira dobra. */
+.institutional .brand-signature img { width: 94px; height: 84px; }
+.institutional .site-nav.is-scrolled .brand-signature img { width: 78px; height: 70px; }
+@media (max-width: 600px) {
+  .institutional .brand-signature img { width: 76px; height: 66px; }
+  .institutional .site-nav.is-scrolled .brand-signature img { width: 68px; height: 58px; }
+}
