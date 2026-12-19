@@ -2980,40 +2980,6 @@
   .institutional .site-nav nav .mobile-nav-location { display: none; }
 }
 
-/* Assinatura da escola: selo editorial integrado à abertura. */
-.institutional .hero-school-signature {
-  display: inline-flex;
-  align-items: center;
-  gap: 14px;
-  margin-bottom: 18px;
-  padding: 5px 20px 5px 8px;
-  border: 1px solid #2353a025;
-  border-radius: 26px 26px 26px 10px;
-  background: var(--sky);
-  color: var(--deep-blue);
-}
-.institutional .hero-school-signature img {
-  width: clamp(82px, 9vw, 124px);
-  height: auto;
-  aspect-ratio: 1;
-  object-fit: contain;
-}
-.institutional .hero-school-signature span {
-  font: 600 15px/1.1 var(--body);
-}
-.institutional .hero-school-signature strong {
-  font: 700 clamp(27px, 3vw, 39px)/1.1 var(--display);
-}
-.institutional .hero-heading { padding-top: 24px; }
-@media (max-width: 600px) {
-  .institutional .hero-school-signature {
-    margin-bottom: 12px;
-    gap: 9px;
-    padding: 4px 16px 4px 6px;
-  }
-  .institutional .hero-school-signature img { width: 88px; }
-  .institutional .hero-heading { padding-top: 8px; }
-}
 @media (max-width: 1050px) {
   .institutional .site-nav nav {
     transform: translateX(100vw);
@@ -3023,4 +2989,47 @@
     transform: translateX(0);
     transition: transform 380ms cubic-bezier(.22,1,.36,1), opacity 240ms ease, visibility 0s;
   }
+}
+
+/* Primeira dobra: identidade original, composição proporcional à altura útil. */
+.institutional .site-nav { height: 88px; }
+.institutional .site-nav.is-scrolled { height: 76px; }
+.institutional .brand-signature img { width: 78px; height: 78px; }
+.institutional .opening-scene { padding-top: 4px; }
+.institutional .hero-layout {
+  min-height: calc(100svh - 144px);
+  padding-block: 12px;
+  align-content: center;
+}
+.institutional .hero-heading { padding: 12px 0 6px; }
+.institutional .hero-heading h1 { font-size: clamp(34px, min(6vw, 8svh), 78px); }
+.institutional .hero-media { height: clamp(260px, calc(100svh - 165px), 570px); width: 100%; max-width: 570px; justify-self: center; }
+.institutional .hero-main-print { width: min(76%, calc((100svh - 220px) * .76)); }
+.institutional .opening-copy { padding: 4px 0 12px; }
+.institutional .hero-description { font-size: clamp(14px, 2.2svh, 18px); line-height: 1.5; }
+.institutional .hero-actions { flex-direction: row; align-items: center; gap: 8px 16px; margin-top: 14px; }
+.institutional .hero-actions .site-button { min-height: 46px; padding: 10px 17px; }
+.institutional .hero-facts { margin-top: 12px; }
+.institutional .discovery-ribbon { padding-block: 8px 18px; font-size: clamp(16px, 3vw, 24px); gap: 12px; }
+.institutional .discovery-ribbon :where(.school-doodle,.peralta-flower) { width: 24px; }
+@media (max-width: 600px) {
+  .institutional .site-nav { height: 70px; padding-block: 4px; }
+  .institutional .site-nav.is-scrolled { height: 64px; }
+  .institutional .brand-signature img { width: 60px; height: 60px; }
+  .institutional .hero-layout { min-height: calc(100svh - 118px); gap: 5px; padding-block: 8px; }
+  .institutional .hero-heading { padding: 0; }
+  .institutional .hero-heading h1 { font-size: clamp(28px, min(10vw, 6.5svh), 48px); }
+  .institutional .hero-underline { height: 14px; }
+  .institutional .hero-media { height: clamp(145px, calc(100svh - 420px), 330px); max-width: clamp(185px, calc((100svh - 420px) * 1.12), 370px); margin-top: 5px; }
+  .institutional .hero-main-print { width: 68%; }
+  .institutional .hero-handnote { font-size: 10px; }
+  .institutional .hero-small-print figcaption { font-size: 9px; padding: 3px 0; }
+  .institutional .hero-star { width: 40px; }
+  .institutional .opening-copy { padding: 3px 0 0; }
+  .institutional .hero-description { font-size: 14px; line-height: 1.4; }
+  .institutional .hero-actions { margin-top: 8px; gap: 4px 10px; }
+  .institutional .hero-actions .site-button { min-height: 44px; font-size: 13px; padding: 8px 12px; }
+  .institutional .hero-facts { margin-top: 6px; font-size: 11px; gap: 2px 9px; }
+  .institutional .discovery-ribbon { gap: 6px; padding-block: 6px 14px; font-size: 14px; }
+  .institutional .discovery-ribbon :where(.school-doodle,.peralta-flower) { width: 15px; }
 }
