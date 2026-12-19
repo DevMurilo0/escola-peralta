@@ -4,7 +4,8 @@ import { QueryState } from "@/shared/components/query-state";
 import { db } from "@/shared/supabase/client";
 import { useAuth } from "@/features/auth/auth-context";
 import { todayRecife } from "@/shared/academic/utils";
-import { ArrowUpRight, BookOpen, CheckCircle, Clock } from "lucide-react";
+import { ArrowUpRight, BookOpen, CheckCircle, Clock, Search } from "lucide-react";
+import { useState } from "react";
 import { school } from "@/config/school-config";
 async function loadDashboard() {
   const client = db();
@@ -26,6 +27,7 @@ async function loadDashboard() {
 }
 export default function Dashboard() {
   const { profile } = useAuth();
+  const [classQuery, setClassQuery] = useState("");
   const resource = useResource(`dashboard:${profile!.id}`, loadDashboard);
   if (!resource.data || resource.error) return <QueryState {...resource} />;
   const { classes, sessions } = resource.data;
@@ -52,6 +54,9 @@ export default function Dashboard() {
               timeZone: "America/Recife",
             }).format(new Date())}
           </span>
+          <Link className="button dashboard-attendance-link" to="/portal/turmas">
+            Ir para minhas turmas <ArrowUpRight size={16} />
+          </Link>
         </div>
         <div className="dashboard-welcome-brand" aria-hidden="true">
           <img src={school.logo} alt="" width={84} height={84} />
@@ -88,7 +93,31 @@ export default function Dashboard() {
         </Link>
       </div>
       <section id="turmas">
-        <div className="page-heading">
+        <div className="page-heading dashboard-classes-heading">
+          <div>
+            <h2>
+              {profile!.role === "admin" ? "Turmas da escola" : "Minhas turmas"}
+            </h2>
+            {profile!.role === "teacher" && (
+              <p className="muted small">
+                As turmas são cadastradas pela direção e aparecem aqui quando
+                você for vinculado a elas.
+              </p>
+            )}
+          </div>
+          {!!classes?.length && (
+            <label className="dashboard-class-search">
+              <Search size={17} aria-hidden="true" />
+              <input
+                type="search"
+                aria-label="Pesquisar turmas"
+                placeholder="Buscar turma, etapa ou turno"
+                value={classQuery}
+                onChange={(event) => setClassQuery(event.target.value)}
+              />
+            </label>
+          )}
+        </div>
           <div>
             <h2>
               {profile!.role === "admin" ? "Turmas da escola" : "Minhas turmas"}
@@ -102,7 +131,7 @@ export default function Dashboard() {
           </div>
         </div>
         <div className="class-grid">
-          {classes?.map((c) => (
+          {visibleClasses.map((c) => (
             <article
               className="class-card"
               key={c.id}
@@ -143,6 +172,13 @@ export default function Dashboard() {
                 ? "A direção ainda não vinculou uma turma ao seu perfil."
                 : "Crie e organize as turmas pela área de Administração."}
             </p>
+          </div>
+        )}
+        {!!classes?.length && !visibleClasses.length && (
+          <div className="empty dashboard-no-classes">
+            <Search />
+            <h3>Nenhuma turma encontrada.</h3>
+            <p>Tente outro nome, etapa ou turno.</p>
           </div>
         )}
       </section>
