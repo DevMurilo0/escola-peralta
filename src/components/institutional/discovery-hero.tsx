@@ -3,7 +3,6 @@ import { institutional as content } from "@/config/institutional-content";
 import { contactLink } from "@/config/school-config";
 import { PhotoFrame } from "./photo-frame";
 import { Doodle, Flower, PaperEdge, PencilLine, Trail } from "./peralta-art";
-import { MotionToggle } from "./site-motion";
 
 export function DiscoveryHero() {
   const photos = content.photos;
@@ -11,6 +10,10 @@ export function DiscoveryHero() {
     <section id="inicio" tabIndex={-1} className="opening-scene">
       <div className="section-wrap hero-layout">
         <div className="hero-heading">
+          <div className="hero-school-signature">
+            <img src="/images/brand/escola-peralta-logo-refinada.webp" alt="Escola Peralta" width={160} height={160} decoding="async" />
+            <span aria-hidden="true">Escola<br /><strong>Peralta</strong></span>
+          </div>
           <h1>
             <span className="hero-title-line">
               <span className="hero-line-ink">Um mundo de</span>
@@ -90,12 +93,6 @@ export function DiscoveryHero() {
         <Doodle kind="cloud" className="hero-cloud" float />
         <Doodle kind="pencil" className="hero-pencil" />
         <Flower className="hero-little-flower" />
-      </div>
-      <div className="hero-bottom section-wrap">
-        <a href="#escola">
-          <ArrowDown size={18} /> A aventura começa por aqui.
-        </a>
-        <MotionToggle />
       </div>
       <div className="discovery-ribbon" aria-hidden="true">
         <span>brincar</span>
