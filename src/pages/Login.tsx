@@ -16,7 +16,7 @@ export default function Login() {
         </div>
         <div className="login-intro-overlay" aria-hidden="true" />
 
-        <Link to="/" className="login-brand-link" aria-label="Voltar ao site da Escola Peralta">
+        <Link to="/portal-escola" className="login-brand-link" aria-label="Voltar ao Portal da Escola">
           <PortalBrand inverse />
         </Link>
 
@@ -41,9 +41,9 @@ export default function Login() {
 
       <section className="login-panel">
         <div className="login-panel-top">
-          <Link to="/" className="login-back-link">
+          <Link to="/portal-escola" className="login-back-link">
             <ArrowLeft size={16} aria-hidden="true" />
-            Site da escola
+            Portal da Escola
           </Link>
         </div>
 
