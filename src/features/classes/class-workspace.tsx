@@ -131,6 +131,12 @@ export function ClassWorkspace({
             <strong>{modules[module].title}</strong>
           </>
         )}
+        {term && module === "grades" && gradeSubject && (
+          <>
+            <ChevronRight aria-hidden="true" />
+            <strong>{gradeSubject === "Geral" ? "Notas anteriores" : gradeSubject}</strong>
+          </>
+        )}
         {section && (
           <>
             <ChevronRight aria-hidden="true" />
@@ -148,6 +154,7 @@ export function ClassWorkspace({
               <strong>{selectedEnrollment.students.full_name}</strong>
             )}
             {studentTerm && <><ChevronRight aria-hidden="true" /><strong>{termLabels[studentTerm - 1]}</strong></>}
+            {studentTerm && gradeSubject && <><ChevronRight aria-hidden="true" /><strong>{gradeSubject === "Geral" ? "Notas anteriores" : gradeSubject}</strong></>}
           </>
         )}
       </nav>
