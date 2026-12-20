@@ -17,6 +17,7 @@ export function useResource<T>(key: string, loader: () => Promise<T>) {
       retry: invalidateResources,
     };
   }
+  if (key.startsWith("classes-list:")) return { data: fixtureClasses as T, error: undefined, retry: invalidateResources };
   if (key === "students-directory") {
     return {
       data: fixtureDirectory as T,
