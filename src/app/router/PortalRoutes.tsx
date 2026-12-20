@@ -19,7 +19,7 @@ export default function PortalRoutes() {
       <Suspense fallback={<Loading />}>
         <Routes>
           <Route path="login" element={<Login />} />
-          <Route path="aluno" element={<StudentPortal />} />
+          <Route path="aluno/*" element={<StudentPortal />} />
           <Route path="acesso-negado" element={<Denied />} />
           <Route element={<ProtectedRoute />}>
             <Route index element={<Dashboard />} />
