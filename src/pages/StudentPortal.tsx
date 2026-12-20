@@ -1,4 +1,4 @@
-import { ArrowLeft, Bell, CalendarCheck, ChartNoAxesColumnIncreasing, GraduationCap } from "lucide-react";
+import { ArrowLeft, Bell, CalendarCheck, BarChart3, GraduationCap } from "lucide-react";
 import { Link } from "react-router-dom";
 
 const features = [
