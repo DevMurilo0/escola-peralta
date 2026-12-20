@@ -41,7 +41,7 @@ function Destination({ title }: { title: string }) {
 
 function FixtureRoutes() {
   const { pathname } = useLocation();
-  if (pathname === "/portal-escola" || pathname.startsWith("/portal/aluno")) {
+  if (pathname === "/portal-escola" || (pathname === "/portal/aluno" || pathname.startsWith("/portal/aluno/"))) {
     return (
       <Routes>
         <Route path="/portal-escola" element={<PortalHub />} />
