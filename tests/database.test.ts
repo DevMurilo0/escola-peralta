@@ -47,11 +47,11 @@ afterAll(async () => {
 describe.sequential(
   "Migrations e segurança executadas em PostgreSQL (PGlite)",
   () => {
-    it("ativa RLS em todas as onze tabelas", async () => {
+    it("ativa RLS em todas as doze tabelas", async () => {
       const r = await db.query<{ relrowsecurity: boolean }>(
         "select relrowsecurity from pg_class c join pg_namespace n on n.oid=c.relnamespace where n.nspname='public' and c.relkind='r'",
       );
-      expect(r.rows.length).toBe(11);
+      expect(r.rows.length).toBe(12);
       expect(r.rows.every((r) => r.relrowsecurity)).toBe(true);
     });
     it("nega leitura de todas as tabelas acadêmicas a visitantes", async () => {
@@ -67,6 +67,7 @@ describe.sequential(
         "audit_logs",
         "school_settings",
         "curriculum_records",
+        "school_events",
       ]) {
         await db.exec("set role anon");
         try {
@@ -281,10 +282,10 @@ describe.sequential(
       ).rejects.toThrow(/Lista inválida/);
       await expect(
         asUser(teacher, "select public.save_grades($1,null,$2)", [c1, "[]"]),
-      ).rejects.toThrow(/Dados inválidos/);
+      ).rejects.toThrow(/Dados.*inválidos/);
       await expect(
         asUser(teacher, "select public.save_grades($1,1,null)", [c1]),
-      ).rejects.toThrow(/Dados inválidos/);
+      ).rejects.toThrow(/Dados.*inválidos/);
     });
     it("rejeita chamada vazia, aluno duplicado e status inválido", async () => {
       const r = await db.query<{ updated_at: string }>(
