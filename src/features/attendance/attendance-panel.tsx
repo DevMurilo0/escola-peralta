@@ -18,7 +18,7 @@ export function StudentAttendanceView({ sessions, studentId, term }: {
     .filter((session) => session.term === term)
     .flatMap((session) => {
       const record = session.attendance_records.find((item) => item.student_id === studentId);
-      return record ? [{ date: session.date, status: record.status }] : [];
+      return record ? [{ date: session.date, status: record.status, justification: record.justification }] : [];
     })
     .sort((a, b) => b.date.localeCompare(a.date));
   return (
@@ -39,7 +39,7 @@ export function StudentAttendanceView({ sessions, studentId, term }: {
               {rows.map((row) => (
                 <tr key={row.date}>
                   <td>{row.date.split("-").reverse().join("/")}</td>
-                  <td><span className={`attendance-status ${row.status}`}>{labels[row.status]}</span></td>
+                  <td><span className={`attendance-status ${row.status}`}>{labels[row.status]}</span>{row.status === "justified" && row.justification && <small className="attendance-view-reason">{row.justification}</small>}</td>
                 </tr>
               ))}
             </tbody>
@@ -58,11 +58,13 @@ export function AttendancePanel({ classId, year, term, enrollments, sessions, di
   const [month, setMonth] = useState(() => parseISO(`${year}-${today.slice(5, 7)}-01`));
   const [calendar, setCalendar] = useState(false);
   const [draft, setDraft] = useState<Records | null>(null);
+  const [reasonDraft, setReasonDraft] = useState<Record<string, string> | null>(null);
   const [snapshot, setSnapshot] = useState<AttendanceSession | null>(null);
   const [message, setMessage] = useState("");
   const [pending, start] = useTransition();
   const selected = snapshot?.date === date ? snapshot : sessions.find(s => s.date === date);
-  const dirty = draft !== null;
+  const reasons = reasonDraft ?? Object.fromEntries((selected?.attendance_records ?? []).map(r => [r.student_id, r.justification ?? ""]));
+  const dirty = draft !== null || reasonDraft !== null;
   const records: Records = draft ?? (selected
     ? Object.fromEntries(selected.attendance_records.map(r => [r.student_id, r.status]))
     : Object.fromEntries(enrollments.filter(e => e.status === "active").map(e => [e.student_id, ""])));
@@ -72,10 +74,15 @@ export function AttendancePanel({ classId, year, term, enrollments, sessions, di
   function openDay(day: string) {
     if (pending || day > today) return;
     if (dirty && !window.confirm("Descartar alterações não salvas desta chamada?")) return;
-    setDate(day); setDraft(null); setSnapshot(null); onDirty(false); setMessage("");
+    setDate(day); setDraft(null); setReasonDraft(null); setSnapshot(null); onDirty(false); setMessage("");
   }
   function change(id: string, status: AttendanceRecord["status"]) {
-    setDraft({ ...records, [id]: status }); onDirty(true);
+    setDraft({ ...records, [id]: status });
+    if (status !== "justified" && reasons[id]) setReasonDraft({ ...reasons, [id]: "" });
+    onDirty(true);
+  }
+  function changeReason(id: string, value: string) {
+    setReasonDraft({ ...reasons, [id]: value }); onDirty(true);
   }
   const days = eachDayOfInterval({ start: startOfMonth(month), end: endOfMonth(month) });
   const termSessions = sessions.filter(s => s.term === term);
@@ -117,7 +124,7 @@ export function AttendancePanel({ classId, year, term, enrollments, sessions, di
     <Feedback message={message} />
     <section className="panel call-panel">
       <div className="page-heading"><h3>Alunos da chamada</h3><button className="secondary" disabled={readOnly || pending || !rows.length} onClick={() => {
-        setDraft(Object.fromEntries(Object.keys(records).map(id => [id, "present"]))); onDirty(true);
+        setDraft(Object.fromEntries(Object.keys(records).map(id => [id, "present"]))); setReasonDraft({}); onDirty(true);
       }}>Marcar todos como presentes</button></div>
       {!rows.length ? <div className="empty">Nenhum aluno cadastrado. Adicione alunos ativos à turma para fazer a chamada.</div> : <>
         <div className="call-counts" aria-live="polite">
@@ -129,15 +136,16 @@ export function AttendancePanel({ classId, year, term, enrollments, sessions, di
           <div className="attendance-options">{Object.entries(labels).map(([value, label]) => <label key={value} className={records[e.student_id] === value ? `checked ${value}` : ""}>
             <input type="radio" name={`presence-${e.student_id}`} checked={records[e.student_id] === value} onChange={() => change(e.student_id, value as AttendanceRecord["status"])} />{label}
           </label>)}</div>
-        </fieldset>)}
+          {records[e.student_id] === "justified" && <label className="attendance-reason">Motivo da falta justificada <span>(opcional)</span><textarea maxLength={300} rows={2} value={reasons[e.student_id] ?? ""} onChange={event => changeReason(e.student_id, event.target.value)} placeholder="Ex.: consulta médica" /></label>}
+        </fieldset>)}}
         <div className="save-bar"><p className="muted small">{dirty ? "Alterações ainda não salvas." : selected ? "Registros carregados." : "Marque a presença de todos os alunos."}</p>
           <button disabled={readOnly || pending || !dirty || Object.values(records).some(v => !v)} onClick={() => start(async () => {
             setMessage("Salvando...");
             try {
-              const result = await academicAction("attendance", { class_id: classId, date, term, expected: selected?.updated_at || null, rows: Object.entries(records).map(([student_id, status]) => ({ student_id, status })) });
+              const result = await academicAction("attendance", { class_id: classId, date, term, expected: selected?.updated_at || null, rows: Object.entries(records).map(([student_id, status]) => ({ student_id, status, justification: status === "justified" ? (reasons[student_id]?.trim() || null) : null })) });
               if (result.error) { setMessage(`Erro ao salvar: ${result.error}`); onSaved(); return; }
               if (result.savedSession) setSnapshot(result.savedSession as AttendanceSession);
-              setDraft(null); onDirty(false); setMessage("Frequência salva."); onSaved();
+              setDraft(null); setReasonDraft(null); onDirty(false); setMessage("Frequência salva."); onSaved();
             } catch { setMessage("Erro ao salvar frequência. Seus registros continuam nesta tela."); }
           })}>{pending ? "Salvando..." : "Salvar frequência"}</button>
         </div>
