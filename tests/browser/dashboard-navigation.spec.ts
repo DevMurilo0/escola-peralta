@@ -208,3 +208,19 @@ test("seletor da Escola abre os dois portais e a prévia do aluno navega entre r
   await expect(page).toHaveURL(`${fixture}/portal/aluno/avisos`);
   await expect(page.getByRole("heading", { name: "Avisos da escola" })).toBeVisible();
 });
+
+
+test("turmas exigem escolha antes do bimestre e justificativa é opcional", async ({ page }) => {
+  await page.goto(`${fixture}/portal/turmas`);
+  await expect(page.getByRole("heading", { name: "Minhas turmas" })).toBeVisible();
+  await expect(page.getByText("I Bimestre")).toHaveCount(0);
+  await page.getByRole("link", { name: "Abrir turma 3º Ano A" }).click();
+  await expect(page).toHaveURL(`${fixture}/portal/turmas/${classA}`);
+  await expect(page.getByRole("button", { name: "Abrir I Bimestre" })).toBeVisible();
+  await page.getByRole("button", { name: "Abrir I Bimestre" }).click();
+  await page.getByRole("button", { name: /Frequência diária/ }).click();
+  await page.getByLabel("Falta justificada").first().check();
+  await expect(page.getByLabel(/Motivo da falta justificada/)).toBeVisible();
+  await page.getByLabel(/Motivo da falta justificada/).fill("Consulta médica");
+  await expect(page.getByRole("button", { name: "Salvar frequência" })).toBeVisible();
+});
