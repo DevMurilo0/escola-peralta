@@ -132,10 +132,10 @@ export function PublicHeader() {
         ); })}
         <Link
           className="site-button nav-portal"
-          to="/portal/login"
+          to="/portal-escola"
           onClick={() => setOpen(false)}
         >
-          Portal do Professor <ArrowUpRight size={16} />
+          Portal da Escola <ArrowUpRight size={16} />
         </Link>
         <span className="mobile-nav-location">
           Gravatá · Pernambuco
