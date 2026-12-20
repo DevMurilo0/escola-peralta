@@ -13,6 +13,7 @@ import { AttendancePanel, StudentAttendanceView } from "@/features/attendance/at
 import CurriculumPanel from "@/features/curriculum/curriculum-panel";
 import FinalResults from "@/features/grades/final-results";
 import { GradesEditor } from "@/features/grades/grades-editor";
+import { gradeSubjects } from "@/shared/academic/subjects";
 import { StudentsPanel } from "@/features/students/students-panel";
 import { invalidateResources } from "@/shared/hooks/use-resource";
 import { useUnsaved } from "@/shared/hooks/use-unsaved";
@@ -81,6 +82,7 @@ export function ClassWorkspace({
     : null;
   const activeEnrollments = enrollments.filter((e) => e.status === "active");
   const [dirty, setDirty] = useState(false);
+  const gradeSubject = gradeSubjects.find(item => item === query.get("subject")) ?? "Língua Portuguesa";
   useUnsaved(dirty);
 
   function navigate(next: Record<string, string>) {
@@ -227,7 +229,7 @@ export function ClassWorkspace({
                     <button
                       className="module-card"
                       key={key}
-                      onClick={() => navigate({ term: String(term), module: key })}
+                      onClick={() => navigate({ term: String(term), module: key, ...(key === "grades" ? { subject: "Língua Portuguesa" } : {}) })}
                     >
                       <span className="module-icon"><Icon /></span>
                       <span>
@@ -272,10 +274,13 @@ export function ClassWorkspace({
               />
             ) : (
               <GradesEditor
+                key={gradeSubject}
+                subject={gradeSubject}
+                onSubjectChange={(subject) => navigate({ term: String(term), module: "grades", subject })}
                 classId={c.id}
                 term={term}
                 enrollments={enrollments}
-                grades={grades.filter((g) => g.term === term)}
+                grades={grades.filter((g) => g.term === term && (g.subject ?? "Geral") === gradeSubject)}
                 minimum={minimum}
                 disabled={!c.active}
                 onDirty={setDirty}
@@ -310,7 +315,7 @@ export function ClassWorkspace({
             </header>
             <div className="term-cards">
               {termLabels.map((label, index) => (
-                <button className="term-card" key={label} onClick={() => navigate({ student: selectedEnrollment.student_id, term: String(index + 1) })} aria-label={`Consultar ${label}`}>
+                <button className="term-card" key={label} onClick={() => navigate({ student: selectedEnrollment.student_id, term: String(index + 1), subject: "Língua Portuguesa" })} aria-label={`Consultar ${label}`}>
                   <span>{String(index + 1).padStart(2, "0")}</span>
                   <strong>{label}</strong>
                   <ChevronRight />
@@ -331,10 +336,13 @@ export function ClassWorkspace({
               <p className="muted">Notas e frequência · somente leitura</p>
             </header>
             <GradesEditor
+              key={gradeSubject}
+              subject={gradeSubject}
+              onSubjectChange={(subject) => navigate({ student: selectedEnrollment.student_id, term: String(studentTerm), subject })}
               classId={c.id}
               term={studentTerm}
               enrollments={[selectedEnrollment]}
-              grades={grades.filter((grade) => grade.term === studentTerm && grade.student_id === selectedEnrollment.student_id)}
+              grades={grades.filter((grade) => grade.term === studentTerm && grade.student_id === selectedEnrollment.student_id && (grade.subject ?? "Geral") === gradeSubject)}
               minimum={minimum}
               disabled
               readOnly

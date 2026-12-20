@@ -3,6 +3,8 @@ import { academicAction } from "@/features/classes/academic-actions";
 import { average, parseScore, alphabetical, callNumber } from "@/shared/academic/utils";
 import type { Enrollment, Grade } from "@/shared/academic/types";
 import { Feedback } from "@/shared/components/feedback";
+import { gradeSubjects } from "@/shared/academic/subjects";
+import { invalidateResources } from "@/shared/hooks/use-resource";
 export function GradesEditor({
   classId,
   term,
@@ -11,6 +13,8 @@ export function GradesEditor({
   disabled,
   onDirty,
   readOnly = false,
+  subject = "Língua Portuguesa",
+  onSubjectChange,
 }: {
   classId: string;
   term: number;
@@ -20,6 +24,8 @@ export function GradesEditor({
   disabled: boolean;
   onDirty: (dirty: boolean) => void;
   readOnly?: boolean;
+  subject?: string;
+  onSubjectChange?: (subject: string) => void;
 }) {
   const ordered = alphabetical(enrollments);
   function initialScores(id: string) {
@@ -72,6 +78,13 @@ export function GradesEditor({
         </div>
 
       </div>
+      <div className="grade-subject-picker">
+        <label htmlFor="grade-subject-select">Disciplina</label>
+        <select id="grade-subject-select" value={subject} onChange={(e) => onSubjectChange?.(e.target.value)} disabled={!onSubjectChange}>
+          {gradeSubjects.map((item) => <option key={item} value={item}>{item === "Geral" ? "Geral (notas anteriores)" : item}</option>)}
+        </select>
+        <small>As notas são registradas separadamente em cada disciplina.</small>
+      </div>
       {!enrollments.length ? (
         <div className="empty">
           Adicione alunos à turma para começar a registrar notas.
@@ -87,6 +100,7 @@ export function GradesEditor({
                 const result = await academicAction("grades", {
                   class_id: classId,
                   term,
+                  subject,
                   rows: changed.map((id) => ({
                     student_id: id,
                     activity_score:
@@ -99,6 +113,7 @@ export function GradesEditor({
                 if (!result.error) {
                   setChanged([]);
                   onDirty(false);
+                  invalidateResources();
                 }
               } catch (error) {
                 setMessage(error instanceof Error ? error.message : "Erro ao salvar. Suas alterações continuam nesta tela.");

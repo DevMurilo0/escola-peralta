@@ -13,6 +13,7 @@ export type Enrollment = {
 };
 export type Grade = {
   term: number;
+  subject?: string;
   student_id: string;
   activity_score: number | null;
   exam_score: number | null;

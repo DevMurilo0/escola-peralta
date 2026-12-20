@@ -40,11 +40,12 @@ export async function academicAction(
       });
     } else if (kind === "grades") {
       const p = z
-        .object({ term: termSchema, rows: z.array(gradeSchema).max(500) })
+        .object({ term: termSchema, subject: z.enum(["Geral","Língua Portuguesa","Matemática","Ciências","História","Geografia","Inglês","Arte","Educação Física","Ensino Religioso"]), rows: z.array(gradeSchema).max(500) })
         .parse(input);
-      result = await client.rpc("save_grades", {
+      result = await client.rpc("save_subject_grades", {
         p_class: base.class_id,
         p_term: p.term,
+        p_subject: p.subject,
         p_rows: p.rows,
       });
     } else {
