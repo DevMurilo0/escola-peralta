@@ -3,6 +3,7 @@ import { createRoot } from "react-dom/client";
 import { PortalShell } from "@/components/portal-shell";
 import { ClassWorkspace } from "@/features/classes/class-workspace";
 import Dashboard from "@/pages/Dashboard";
+import ClassesList from "@/pages/ClassesList";
 import Calendar from "@/pages/Calendar";
 import StudentsDirectory from "@/pages/StudentsDirectory";
 import PortalHub from "@/pages/PortalHub";
@@ -56,7 +57,7 @@ function FixtureRoutes() {
         <Route path="/" element={<ClassFixture />} />
         <Route path="/dashboard" element={<Dashboard />} />
         <Route path="/portal" element={<Dashboard />} />
-        <Route path="/portal/turmas" element={<Dashboard />} />
+        <Route path="/portal/turmas" element={<ClassesList />} />
         <Route path="/portal/turmas/:id" element={<ClassFixture />} />
         <Route path="/portal/alunos" element={<StudentsDirectory />} />
         <Route path="/portal/calendario" element={<Calendar />} />
