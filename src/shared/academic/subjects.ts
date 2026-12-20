@@ -1,1 +1,11 @@
-export const gradeSubjects = ["Língua Portuguesa", "Matemática", "Ciências", "História", "Geografia", "Inglês", "Arte", "Educação Física", "Ensino Religioso", "Geral"] as const;
+export const gradeSubjects = [
+  "Língua Portuguesa",
+  "Matemática",
+  "Ciências",
+  "História",
+  "Geografia",
+  "Arte",
+  "Educação Física",
+] as const;
+
+export const legacyGradeSubject = "Geral" as const;
