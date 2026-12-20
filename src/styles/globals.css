@@ -5106,3 +5106,51 @@ td {
 @media(hover:hover){.portal .peralta-class-tile:hover {transform:translateY(-3px);box-shadow:0 8px 0 #d2e1f5,0 17px 26px #20365011}}
 @media(max-width:700px){.dashboard-class-filterbar,.dashboard-class-select,.dashboard-class-search {width:100%;flex-basis:100%}}
 @media(prefers-reduced-motion:reduce){.portal .peralta-class-tile {transition:none!important;transform:none!important}}
+
+
+.grade-subject-picker {display:grid;gap:7px;max-width:390px;margin:0 0 19px;color:#28496e;font-weight:700}
+.grade-subject-picker select {border-radius:12px;min-height:46px;background:#f7faff}
+.grade-subject-picker small {font-weight:400;color:#657990}
+.peralta-school-calendar .calendar-page-heading {display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:22px}
+.peralta-school-calendar .calendar-page-heading h1 {margin:4px 0 8px}
+.peralta-school-calendar .calendar-page-heading p {margin:0}
+.school-calendar-layout {display:grid;grid-template-columns:minmax(0,1.55fr) minmax(280px,.85fr);gap:19px;align-items:start}
+.school-calendar-panel,.school-calendar-detail,.school-calendar-recent {background:#fff;border:1px solid #d9e5f2;border-radius:22px;padding:22px;box-shadow:0 9px 24px #20365008}
+.school-calendar-toolbar {display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:18px}
+.school-calendar-toolbar h2 {text-transform:capitalize;margin:0;font-size:23px}
+.school-calendar-navigation {display:flex;gap:6px}
+.portal .school-calendar-navigation button {min-width:40px;min-height:38px;padding:8px 10px;border-radius:11px}
+.school-calendar-weekdays,.school-calendar-days {display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px}
+.school-calendar-weekdays span {text-align:center;color:#617895;font-size:12px;font-weight:700;padding:6px 0}
+.portal .school-calendar-day {min-width:0;min-height:65px;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;padding:9px;border:1px solid #e6edf6;border-radius:13px;background:#f7f9fd;color:#284361;box-shadow:none;font-weight:700;font-size:14px}
+.portal .school-calendar-day:hover {border-color:#9db9e1;background:#ecf4ff;color:#1b4688}
+.portal .school-calendar-day.is-selected {background:#24549a;color:#fff;border-color:#24549a}
+.portal .school-calendar-day.is-today:not(.is-selected) {border:2px solid #d59a3b;background:#fff7e5}
+.school-calendar-dots {display:flex;gap:4px}
+.event-dot,.attendance-dot {display:inline-block;width:8px;height:8px;border-radius:50%;background:#df9340;flex-shrink:0}
+.attendance-dot {background:#3ba48b}
+.school-calendar-legend {display:flex;gap:18px;flex-wrap:wrap;margin-top:17px;font-size:12px;color:#5b6d85}
+.school-calendar-legend>span {display:flex;align-items:center;gap:6px}
+.school-calendar-detail h2 {margin:0 0 20px}
+.school-calendar-entry {display:block;padding:15px;border:1px solid #dae7f5;background:#f7faff;border-radius:16px;margin-bottom:10px}
+.school-calendar-entry h3 {margin:7px 0;font-size:17px}
+.school-calendar-entry p {margin:0;font-size:13px;white-space:pre-wrap}
+.school-calendar-category {display:flex;gap:6px;align-items:center;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:#24549a;font-weight:700}
+.school-calendar-attendance {background:#eaf8f2;border-color:#cbe8dc}
+.school-calendar-attendance small {color:#236c59;font-weight:700}
+.school-calendar-event-actions {display:flex;gap:8px;margin-top:13px}
+.portal .school-calendar-event-actions button {min-height:36px;border-radius:9px;padding:7px 11px;font-size:12px}
+.school-calendar-empty {padding:25px 12px;background:#f8fafc;border-radius:15px;color:#718298;text-align:center;font-size:13px}
+.school-calendar-class-filter {margin-top:20px;font-size:13px;color:#45607e}
+.school-calendar-class-filter select {border-radius:12px}
+.school-calendar-recent {margin-top:20px}
+.school-calendar-recent h2 {font-size:20px;margin-bottom:10px}
+.school-calendar-recent-row {display:flex;justify-content:space-between;gap:12px;align-items:center;padding:13px 0;border-bottom:1px solid #e5edf5;font-size:13px}
+.school-calendar-recent-row>span {display:flex;align-items:center;gap:7px;color:#5b7391}
+.school-calendar-modal-backdrop {position:fixed;inset:0;background:#142a45a8;z-index:110;display:grid;place-items:center;padding:15px}
+.school-calendar-modal {width:min(100%,480px);max-height:92dvh;overflow:auto;border-radius:22px;background:#fff;padding:24px;box-shadow:0 20px 70px #0003}
+.school-calendar-modal-heading {display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:20px}
+.school-calendar-modal-heading h2 {margin:0}
+.portal .calendar-new {border-radius:13px}
+@media(max-width:900px){.school-calendar-layout {grid-template-columns:1fr}}
+@media(max-width:570px){.peralta-school-calendar .calendar-page-heading {align-items:stretch;flex-direction:column}.school-calendar-panel,.school-calendar-detail,.school-calendar-recent {padding:14px}.school-calendar-toolbar h2 {font-size:19px}.school-calendar-weekdays,.school-calendar-days {gap:3px}.portal .school-calendar-day {min-height:50px;padding:6px;border-radius:9px;font-size:12px}.school-calendar-legend {gap:12px;font-size:11px}.school-calendar-recent-row {align-items:flex-start;flex-direction:column}.school-calendar-modal {padding:17px}}
