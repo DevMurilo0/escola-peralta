@@ -67,6 +67,7 @@ export default function PortalHub() {
           </Link>
         </section>
 
+        <div className="school-access-ribbon" aria-label="Nossa escola em cada etapa"><span><img src="/images/playful/star.svg" alt="" /> Aprender</span><span><img src="/images/playful/books.svg" alt="" /> Acompanhar</span><span><img src="/images/playful/balloon.svg" alt="" /> Crescer juntos</span></div>
         <p className="school-portal-footnote">{school.name} · Aprender, crescer e caminhar juntos.</p>
       </section>
     </main>
