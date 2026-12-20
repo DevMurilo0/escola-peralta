@@ -263,7 +263,7 @@ export function ClassWorkspace({
           </>
         )}
 
-        {term && module && !section && (
+        {term && module && !section && (module !== "grades" || !!gradeSubject) && (
           <>
             <button
               className="workspace-back secondary"
@@ -290,7 +290,7 @@ export function ClassWorkspace({
                 year={c.school_year}
                 disabled={!c.active}
               />
-            ) : (
+            ) : gradeSubject ? (
               <GradesEditor
                 key={gradeSubject}
                 subject={gradeSubject}
@@ -302,7 +302,7 @@ export function ClassWorkspace({
                 disabled={!c.active}
                 onDirty={setDirty}
               />
-            )}
+            ) : null}
           </>
         )}
 
