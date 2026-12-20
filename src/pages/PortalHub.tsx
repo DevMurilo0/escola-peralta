@@ -1,55 +1,74 @@
-import { ArrowLeft, ArrowRight, BookOpen, GraduationCap, School } from "lucide-react";
+import {
+  ArrowLeft,
+  ArrowRight,
+  BookOpen,
+  CalendarCheck,
+  ClipboardList,
+  GraduationCap,
+  Users,
+} from "lucide-react";
 import { Link } from "react-router-dom";
 import { school } from "@/config/school-config";
+import { Doodle } from "@/components/institutional/peralta-art";
 
 const logo = "/images/brand/escola-peralta-logo-refinada.webp";
 
 export default function PortalHub() {
   return (
     <main id="main" className="school-portal-page">
-      <Link className="school-portal-back" to="/">
-        <ArrowLeft size={17} aria-hidden="true" />
-        Voltar ao site da escola
-      </Link>
+      <header className="school-portal-topbar">
+        <Link className="school-portal-back" to="/">
+          <ArrowLeft size={17} aria-hidden="true" />
+          Voltar ao site
+        </Link>
+        <span>GRAVATÁ · PERNAMBUCO</span>
+      </header>
 
       <section className="school-portal-content" aria-labelledby="school-portal-title">
-        <Link className="school-portal-brand" to="/" aria-label="Escola Peralta — início">
-          <img src={logo} width={104} height={104} alt="" />
-          <span>{school.name}</span>
-        </Link>
-
-        <div className="school-portal-heading">
-          <span className="school-portal-kicker"><School size={17} /> PORTAL DA ESCOLA</span>
-          <h1 id="school-portal-title">Que bom ter você por aqui.</h1>
-          <p>Escolha o espaço que combina com o seu acesso.</p>
+        <div className="school-access-intro">
+          <Doodle kind="rainbow" className="school-access-rainbow" />
+          <Doodle kind="kite" className="school-access-kite" />
+          <div className="school-access-medallion">
+            <img src={logo} width={132} height={132} alt={school.name} />
+          </div>
+          <span className="school-portal-kicker">UM ESPAÇO PARA CADA CAMINHO</span>
+          <h1 id="school-portal-title">Portal <em>Escolar.</em></h1>
+          <p>Bem-vindo! Escolha o portal que deseja acessar.</p>
         </div>
 
-        <div className="school-portal-options">
-          <article className="school-portal-card school-portal-teacher">
-            <span className="school-portal-card-icon"><BookOpen size={25} /></span>
-            <span className="school-portal-card-label">PARA A EQUIPE ESCOLAR</span>
+        <section className="school-portal-options" aria-label="Escolha seu tipo de acesso">
+          <Link className="school-portal-card school-portal-teacher" to="/portal/login">
+            <div className="school-portal-card-top">
+              <span className="school-portal-card-icon"><GraduationCap size={32} aria-hidden="true" /></span>
+              <span className="school-portal-card-orb" aria-hidden="true"><BookOpen size={56} /></span>
+            </div>
+            <span className="school-portal-card-label">PARA QUEM ENSINA</span>
             <h2>Portal do Professor</h2>
-            <p>Turmas, chamadas, calendário e registros pedagógicos reunidos em um só lugar.</p>
-            <Link className="button" to="/portal/login">
-              Acessar como professor <ArrowRight size={17} />
-            </Link>
-          </article>
+            <p>Organize suas turmas e acompanhe a aprendizagem dos alunos.</p>
+            <ul>
+              <li><ClipboardList size={17} aria-hidden="true" /> Turmas, notas e frequência</li>
+              <li><CalendarCheck size={17} aria-hidden="true" /> Calendário e registros</li>
+            </ul>
+            <span className="school-portal-card-action">Entrar como professor <ArrowRight size={19} /></span>
+          </Link>
 
-          <article className="school-portal-card school-portal-student">
-            <span className="school-portal-card-icon"><GraduationCap size={26} /></span>
+          <Link className="school-portal-card school-portal-student" to="/portal/aluno">
+            <div className="school-portal-card-top">
+              <span className="school-portal-card-icon"><Users size={31} aria-hidden="true" /></span>
+              <span className="school-portal-card-orb" aria-hidden="true"><CalendarCheck size={54} /></span>
+            </div>
             <span className="school-portal-card-label">PARA ALUNOS E FAMÍLIAS</span>
             <h2>Portal do Aluno</h2>
-            <p>Um espaço simples para acompanhar notas, frequência e comunicados da escola.</p>
-            <Link className="button secondary" to="/portal/aluno">
-              Conhecer o portal do aluno <ArrowRight size={17} />
-            </Link>
-            <span className="school-portal-coming">Acesso em preparação</span>
-          </article>
-        </div>
+            <p>Um jeito simples de acompanhar a rotina escolar e cada nova conquista.</p>
+            <ul>
+              <li><BookOpen size={17} aria-hidden="true" /> Notas e frequência</li>
+              <li><CalendarCheck size={17} aria-hidden="true" /> Atividades e avisos da escola</li>
+            </ul>
+            <span className="school-portal-card-action">Entrar como aluno ou responsável <ArrowRight size={19} /></span>
+          </Link>
+        </section>
 
-        <p className="school-portal-footnote">
-          {school.city} · Um espaço de cuidado, aprendizagem e parceria.
-        </p>
+        <p className="school-portal-footnote">{school.name} · Aprender, crescer e caminhar juntos.</p>
       </section>
     </main>
   );
