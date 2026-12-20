@@ -66,10 +66,8 @@ export default function Dashboard() {
     ? `${Math.round((presentCount / attendanceRecords.length) * 100)}%`
     : "—";
   const pendingClasses = Math.max(current.length - completedClassIds.size, 0);
-  const attendanceDestination =
-    current.length === 1 ? `/portal/turmas/${current[0].id}` : "/portal/turmas";
-  const attendanceAction =
-    current.length === 1 ? "Abrir turma para chamada" : "Escolher turma para chamada";
+  const attendanceDestination = "/portal/turmas";
+  const attendanceAction = "Escolher turma para chamada";
 
   const birthdays = new Map<
     string,
