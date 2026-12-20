@@ -4724,3 +4724,319 @@ td {
   .school-portal-footnote { margin-top: 20px; }
   .student-portal-card { margin-top: 20px; border-radius: 20px; }
 }
+
+
+/* Portal da Escola: a estrutura do MPP com a linguagem visual da Peralta */
+.school-portal-page {
+  min-height: 100vh;
+  padding: 18px clamp(20px, 6vw, 90px) 34px;
+  background:
+    radial-gradient(ellipse at 6% 22%, rgba(246, 202, 83, .17), transparent 28%),
+    radial-gradient(ellipse at 96% 74%, rgba(114, 157, 211, .16), transparent 32%),
+    #f8f6f0;
+}
+.school-portal-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 1120px;
+  margin: 0 auto;
+}
+.school-portal-topbar > span { color: var(--muted); font-size: 11px; font-weight: 700; letter-spacing: .12em; }
+.school-portal-content { width: min(1060px, 100%); margin: 0 auto; }
+.school-access-intro {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 10px 0 27px;
+  text-align: center;
+}
+.school-access-medallion {
+  display: grid;
+  width: 154px;
+  height: 154px;
+  place-items: center;
+  margin: 0 0 14px;
+  border: 1px solid rgba(36, 84, 154, .1);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .92);
+  box-shadow: 0 12px 36px rgba(32, 54, 80, .09), inset 0 0 0 8px rgba(227, 235, 248, .56);
+}
+.school-access-medallion img { width: 124px; height: 124px; object-fit: contain; }
+.school-access-intro .school-portal-kicker { margin-top: 2px; }
+.school-access-intro h1 {
+  margin: 7px 0 4px;
+  font-family: var(--font-display);
+  font-size: clamp(36px, 5vw, 49px);
+  letter-spacing: -.05em;
+  line-height: 1.08;
+}
+.school-access-intro h1 em { color: var(--primary); font-style: normal; }
+.school-access-intro > p { margin: 0; color: var(--muted); font-size: 17px; }
+.school-access-rainbow, .school-access-kite {
+  position: absolute;
+  z-index: 0;
+  width: 116px;
+  height: 116px;
+  pointer-events: none;
+}
+.school-access-rainbow { top: 27px; left: calc(50% - 260px); transform: rotate(-9deg); }
+.school-access-kite { top: 42px; right: calc(50% - 260px); transform: rotate(8deg); }
+.school-access-rainbow img, .school-access-kite img { width: 100%; height: 100%; object-fit: contain; }
+.school-portal-options { width: min(890px, 100%); margin: 0 auto; gap: 23px; }
+.school-portal-card {
+  min-height: 330px;
+  padding: 25px 27px 23px;
+  border-radius: 21px;
+  border: 1px solid rgba(36, 84, 154, .13);
+  box-shadow: 0 14px 35px rgba(32, 54, 80, .07);
+  transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+}
+.school-portal-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(36, 84, 154, .3);
+  box-shadow: 0 18px 40px rgba(32, 54, 80, .11);
+  background: #fff;
+}
+.school-portal-card::after { display: none; }
+.school-portal-card-top { display: flex; align-items: center; justify-content: space-between; min-height: 62px; margin-bottom: 14px; }
+.school-portal-card-icon {
+  display: grid;
+  width: 53px;
+  height: 53px;
+  place-items: center;
+  margin: 0;
+  border-radius: 17px;
+  background: #e6edf8;
+  color: var(--primary);
+}
+.school-portal-student .school-portal-card-icon { background: #fff1ca; color: #896116; }
+.school-portal-card-orb {
+  display: grid;
+  width: 64px;
+  height: 64px;
+  place-items: center;
+  border-radius: 50%;
+  color: rgba(36, 84, 154, .17);
+  background: rgba(227, 235, 248, .52);
+}
+.school-portal-student .school-portal-card-orb { color: rgba(171, 129, 34, .27); background: rgba(255, 242, 203, .62); }
+.school-portal-card-label { margin-top: 3px; }
+.school-portal-card h2 { margin: 5px 0 5px; font-size: 24px; }
+.school-portal-card p { min-height: 48px; margin-bottom: 12px; }
+.school-portal-card ul { display: grid; gap: 8px; margin: 0 0 19px; padding: 0; list-style: none; }
+.school-portal-card li { display: flex; align-items: center; gap: 9px; color: var(--muted); font-size: 13px; }
+.school-portal-card li svg { color: var(--primary); }
+.school-portal-student li svg { color: #9a741f; }
+.school-portal-card-action {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+  color: var(--primary);
+  font-weight: 700;
+}
+.school-portal-student .school-portal-card-action { color: #785610; }
+.school-portal-footnote { margin-top: 18px; }
+
+.student-portal {
+  min-height: 100vh;
+  background: #f5f7fb;
+  color: var(--foreground);
+}
+.student-portal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 16px clamp(20px, 5vw, 72px);
+  border-bottom: 1px solid var(--border);
+  background: #fff;
+}
+.student-portal-brand { display: flex; align-items: center; gap: 11px; }
+.student-portal-brand img { width: 53px; height: 53px; object-fit: contain; }
+.student-portal-brand span { display: grid; line-height: 1.35; }
+.student-portal-brand strong { font-family: var(--font-display); font-size: 17px; }
+.student-portal-brand small { color: var(--muted); font-size: 11px; letter-spacing: .09em; text-transform: uppercase; }
+.student-switch-link, .student-return-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--primary);
+  font-size: 13px;
+  font-weight: 600;
+}
+.student-portal-nav {
+  position: sticky;
+  z-index: 4;
+  top: 0;
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  padding: 9px 15px;
+  border-bottom: 1px solid var(--border);
+  background: rgba(255, 255, 255, .96);
+  backdrop-filter: blur(12px);
+}
+.student-portal-nav a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 8px 15px;
+  border-radius: 11px;
+  color: var(--muted);
+  font-weight: 600;
+  font-size: 13px;
+}
+.student-portal-nav a:hover, .student-portal-nav a.active { color: var(--primary); background: #eaf0fa; }
+.student-portal-main { width: min(1050px, calc(100% - 40px)); margin: 0 auto; padding: 24px 0 50px; }
+.student-demo-notice {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 14px;
+  border: 1px solid #e7d59c;
+  border-radius: 12px;
+  background: #fff8e6;
+  color: #69551f;
+  font-size: 12px;
+}
+.student-demo-notice svg { flex: 0 0 auto; }
+.student-welcome {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+  margin: 26px 0 23px;
+  padding: 27px 30px;
+  border: 1px solid #d9e3f2;
+  border-radius: 20px;
+  background: linear-gradient(115deg, #eaf0fa 0%, #f9f9f4 100%);
+}
+.student-eyebrow { color: var(--muted); font-size: 10px; font-weight: 700; letter-spacing: .17em; }
+.student-welcome h1, .student-detail-heading h1 {
+  margin: 3px 0 2px;
+  font-family: var(--font-display);
+  font-size: clamp(29px, 4vw, 39px);
+  letter-spacing: -.04em;
+}
+.student-welcome p, .student-detail-heading p { margin: 0; color: var(--muted); }
+.student-profile-chip { display: flex; align-items: center; gap: 12px; min-width: 225px; padding: 13px 15px; border: 1px solid rgba(36, 84, 154, .1); border-radius: 15px; background: rgba(255,255,255,.88); }
+.student-profile-chip > span { display: grid; width: 42px; height: 42px; place-items: center; border-radius: 14px; color: var(--primary); background: var(--secondary); }
+.student-profile-chip div { display: grid; line-height: 1.4; }
+.student-profile-chip strong { font-size: 13px; }
+.student-profile-chip small { color: var(--muted); font-size: 11px; }
+.student-section-heading { display: flex; align-items: center; justify-content: space-between; gap: 18px; margin: 25px 0 15px; }
+.student-section-heading h2 { margin: 0; font-family: var(--font-display); font-size: 21px; }
+.student-period-picker { display: grid; grid-template-columns: auto 138px; align-items: center; gap: 9px; color: var(--muted); font-size: 12px; }
+.student-period-picker select { min-height: 38px; padding: 6px 10px; font-size: 12px; }
+.student-overview-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.student-summary-tile {
+  min-height: 220px;
+  padding: 18px;
+  border: 1px solid var(--border);
+  border-radius: 17px;
+  background: #fff;
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+.student-summary-tile:hover { transform: translateY(-3px); box-shadow: 0 12px 27px rgba(32, 54, 80, .08); }
+.student-tile-icon { display: grid; width: 43px; height: 43px; place-items: center; border-radius: 14px; background: #eaf0fa; color: var(--primary); }
+.student-tile-attendance .student-tile-icon { color: #648044; background: #edf3e6; }
+.student-tile-activities .student-tile-icon { color: #a77822; background: #fff3d4; }
+.student-tile-notices .student-tile-icon { color: #aa6559; background: #faece8; }
+.student-summary-tile h3 { margin: 12px 0 1px; font-size: 14px; }
+.student-summary-tile > strong { display: block; font-size: 26px; line-height: 1.35; }
+.student-summary-tile > strong small { color: var(--muted); font-size: 12px; font-weight: 500; }
+.student-summary-tile > p { margin: 2px 0 10px; color: var(--muted); font-size: 11px; }
+.student-summary-tile progress, .student-stat-card progress { width: 100%; height: 7px; accent-color: #68884a; }
+.student-tile-action { display: flex; align-items: center; justify-content: space-between; padding-top: 10px; border-top: 1px solid #edf0f4; color: var(--primary); font-size: 11px; font-weight: 700; }
+.student-panel { margin-top: 17px; padding: 20px; border: 1px solid var(--border); border-radius: 17px; background: #fff; }
+.student-panel h2 { margin: 0 0 14px; font-family: var(--font-display); font-size: 18px; }
+.student-panel-heading { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.student-panel-heading h2 { margin: 0; }
+.student-panel-heading a { display: inline-flex; align-items: center; gap: 6px; color: var(--primary); font-size: 12px; font-weight: 600; }
+.student-latest-notice article, .student-record-list article { display: flex; gap: 13px; padding: 15px 0; border-top: 1px solid #edf0f4; }
+.student-latest-notice article { margin-top: 15px; }
+.student-record-icon { display: grid; flex: 0 0 40px; width: 40px; height: 40px; place-items: center; border-radius: 13px; background: #eef3fa; color: var(--primary); }
+.student-latest-notice small, .student-record-list small { color: var(--muted); font-size: 11px; }
+.student-latest-notice h3, .student-record-list h3 { margin: 2px 0; font-size: 14px; }
+.student-latest-notice p, .student-record-list p { margin: 0; color: var(--muted); font-size: 12px; }
+.student-return-link { margin: 18px 0 0; }
+.student-detail-heading { margin: 17px 0 18px; }
+.student-detail-heading h1 { font-size: 31px; }
+.student-stat-card { display: grid; gap: 7px; width: min(100%, 370px); margin: 12px 0; padding: 20px; border: 1px solid var(--border); border-radius: 16px; background: #fff; }
+.student-stat-card > span { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 12px; }
+.student-stat-card > strong { font-size: 28px; }
+.student-stat-card > strong small, .student-stat-card > small { color: var(--muted); font-size: 12px; font-weight: 500; }
+.student-stat-blue > span svg { color: var(--primary); }
+.student-stat-yellow > span svg { color: #9b741e; }
+.student-stats-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.student-stats-row .student-stat-card { width: 100%; }
+.student-grade-list > div, .student-attendance-list > div { display: flex; align-items: center; justify-content: space-between; gap: 15px; padding: 12px 0; border-top: 1px solid #edf0f4; }
+.student-grade-list strong, .student-attendance-list b { color: var(--primary); }
+.student-year-grades summary { cursor: pointer; font-weight: 700; }
+.student-year-grades > div { display: grid; gap: 12px; margin-top: 15px; }
+.student-year-grades article { display: grid; grid-template-columns: 1fr repeat(4, auto); align-items: center; gap: 16px; padding: 12px; border-radius: 11px; background: #f7f9fc; }
+.student-year-grades article span { display: grid; gap: 2px; text-align: center; }
+.student-year-grades article small { color: var(--muted); font-size: 9px; }
+.student-filter-tabs { display: flex; gap: 8px; margin-bottom: 13px; }
+.student-filter-tabs button { min-height: 36px; padding: 6px 13px; border-radius: 20px; background: #f0f3f8; color: var(--muted); font-size: 12px; }
+.student-filter-tabs button[aria-pressed="true"] { background: var(--primary); color: white; }
+.student-activity-status { display: inline-flex; margin-top: 7px; padding: 3px 9px; border-radius: 20px; font-size: 10px; font-weight: 700; }
+.student-activity-status.is-done { color: #4b6a38; background: #eaf2e3; }
+.student-activity-status.is-pending { color: #86621b; background: #fff2ce; }
+.student-portal-footer { display: flex; justify-content: space-between; gap: 15px; padding: 15px clamp(20px, 5vw, 72px); border-top: 1px solid var(--border); background: #fff; color: var(--muted); font-size: 11px; }
+
+@media (max-width: 850px) {
+  .school-access-rainbow { left: calc(50% - 220px); }
+  .school-access-kite { right: calc(50% - 220px); }
+  .student-overview-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 620px) {
+  .school-portal-page { padding: 14px 16px 28px; }
+  .school-portal-topbar > span { font-size: 9px; }
+  .school-access-intro { padding: 2px 0 20px; }
+  .school-access-medallion { width: 130px; height: 130px; }
+  .school-access-medallion img { width: 105px; height: 105px; }
+  .school-access-rainbow, .school-access-kite { width: 76px; height: 76px; top: 37px; }
+  .school-access-rainbow { left: calc(50% - 165px); }
+  .school-access-kite { right: calc(50% - 165px); }
+  .school-access-intro > p { font-size: 14px; }
+  .school-portal-options { gap: 13px; }
+  .school-portal-card { min-height: auto; padding: 20px; }
+  .school-portal-card p { min-height: 0; }
+  .school-portal-card-action { margin-top: 5px; }
+  .student-portal-header { padding: 11px 15px; }
+  .student-portal-brand img { width: 45px; height: 45px; }
+  .student-portal-brand strong { font-size: 14px; }
+  .student-portal-brand small { font-size: 9px; }
+  .student-switch-link { font-size: 11px; }
+  .student-portal-nav { justify-content: flex-start; gap: 1px; padding: 7px 8px; overflow-x: auto; }
+  .student-portal-nav a { flex: 0 0 auto; min-height: 39px; gap: 6px; padding: 6px 10px; font-size: 11px; }
+  .student-portal-nav a svg { width: 17px; height: 17px; }
+  .student-portal-main { width: calc(100% - 28px); padding-top: 15px; }
+  .student-demo-notice { align-items: flex-start; font-size: 11px; }
+  .student-welcome { align-items: stretch; flex-direction: column; gap: 15px; margin: 18px 0; padding: 20px; }
+  .student-profile-chip { min-width: 0; }
+  .student-section-heading { align-items: flex-start; flex-direction: column; margin: 19px 0 12px; }
+  .student-period-picker { grid-template-columns: auto minmax(120px, 1fr); width: 100%; }
+  .student-overview-grid { gap: 10px; }
+  .student-summary-tile { min-height: 195px; padding: 14px; }
+  .student-summary-tile > strong { font-size: 22px; }
+  .student-summary-tile > strong small { font-size: 10px; }
+  .student-panel { padding: 16px; }
+  .student-stats-row { grid-template-columns: 1fr; gap: 0; }
+  .student-year-grades article { grid-template-columns: 1fr repeat(2, auto); gap: 9px; }
+  .student-year-grades article span:nth-last-child(-n+2) { display: none; }
+  .student-portal-footer { padding: 13px 15px; font-size: 10px; }
+}
+@media (max-width: 380px) {
+  .student-portal-nav a { padding-inline: 8px; }
+  .student-portal-nav a svg { display: none; }
+  .student-summary-tile { padding: 12px; }
+}
