@@ -208,7 +208,7 @@ export function AdminPanel({
                           c.enrollments.filter((e) => e.status === "active")
                             .length
                         }{" "}
-                        alunos · {c.active ? "Ativa" : "Arquivada"}
+                        alunos
                       </p>
                     </div>
                     {isMaster && (

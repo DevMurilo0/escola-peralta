@@ -160,9 +160,7 @@ export function ClassWorkspace({
                   <span>Ano letivo {c.school_year}</span>
                 </div>
               </div>
-              <span className="pill">
-                {c.active ? "Turma ativa" : "Turma arquivada · somente consulta"}
-              </span>
+              <span className="pill">{c.school_year}</span>
             </section>
 
             <div className="class-quick-actions" aria-label="Ações da turma">

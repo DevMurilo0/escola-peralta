@@ -5081,3 +5081,28 @@ td {
 .attendance-view-reason { display:block; margin-top:4px; color:var(--muted); }
 @media(max-width:850px) { .classes-selection-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
 @media(max-width:620px) { .classes-selection-heading { align-items:flex-start; flex-direction:column; } .classes-selection-filters { grid-template-columns:1fr; } .classes-selection-grid { grid-template-columns:1fr; } .school-access-ribbon { gap:7px; } .school-access-ribbon span { font-size:11px; padding:5px 9px; } }
+
+
+/* Turmas em cartões escolares: leitura rápida, arte leve e acesso destacado. */
+.dashboard-class-filterbar {display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.dashboard-class-select {min-width:185px}
+.dashboard-class-select select {height:46px;border-radius:12px;border-color:#d8e2ef}
+.peralta-dashboard-classes {grid-template-columns:repeat(auto-fill,minmax(245px,1fr));gap:18px}
+.portal .peralta-class-tile {padding:17px;display:flex;flex-direction:column;min-height:274px;border:2px solid #b6cce8;border-radius:23px;background:linear-gradient(160deg,#edf5ff,#fff);box-shadow:0 5px 0 #d2e1f5,0 14px 23px #2036500b;transition:transform .2s ease,box-shadow .2s ease}
+.portal .peralta-class-tone-1 {border-color:#edcb91;background:linear-gradient(150deg,#fff1cf,#fff)}
+.portal .peralta-class-tone-2 {border-color:#a4d4c3;background:linear-gradient(150deg,#e4f7ed,#fff)}
+.portal .peralta-class-tone-3 {border-color:#d5c1ec;background:linear-gradient(150deg,#f2eaff,#fff)}
+.peralta-class-tile-head {display:flex;justify-content:space-between;align-items:flex-start;min-height:82px}
+.peralta-class-art {height:80px;width:105px;display:grid;place-items:center}
+.peralta-class-art img {width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 3px 0 #1b3b5a18)}
+.peralta-class-year {padding:4px 11px;border-radius:24px;background:#ffffffb8;color:#45637e;font-size:12px;font-weight:700}
+.peralta-class-stage {font-size:12px;font-weight:600;color:#526783}
+.peralta-class-tile h3 {margin:5px 0 8px;font-size:clamp(21px,2vw,27px)}
+.peralta-class-tile-body p {display:flex;gap:6px;align-items:center;margin:0 0 16px;font-size:13px;color:#415b76}
+.peralta-class-tile-footer {margin-top:auto;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.portal .peralta-class-tile .peralta-class-open {min-height:42px;border-radius:13px;padding:9px 14px;font-size:13px;background:#24549a;color:#fff}
+.peralta-class-results {display:inline-flex;align-items:center;gap:4px;font-size:12px;color:#24549a;font-weight:700;padding:8px 3px}
+.peralta-class-results:hover {text-decoration:underline}
+@media(hover:hover){.portal .peralta-class-tile:hover {transform:translateY(-3px);box-shadow:0 8px 0 #d2e1f5,0 17px 26px #20365011}}
+@media(max-width:700px){.dashboard-class-filterbar,.dashboard-class-select,.dashboard-class-search {width:100%;flex-basis:100%}}
+@media(prefers-reduced-motion:reduce){.portal .peralta-class-tile {transition:none!important;transform:none!important}}

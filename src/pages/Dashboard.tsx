@@ -41,6 +41,7 @@ async function loadDashboard() {
 export default function Dashboard() {
   const { profile } = useAuth();
   const [classQuery, setClassQuery] = useState("");
+  const [selectedClass, setSelectedClass] = useState("all");
   const resource = useResource(`dashboard:${profile!.id}`, loadDashboard);
   if (!resource.data || resource.error) return <QueryState {...resource} />;
 
@@ -92,10 +93,12 @@ export default function Dashboard() {
 
   const normalizedClassQuery = classQuery.trim().toLocaleLowerCase("pt-BR");
   const visibleClasses = (classes ?? []).filter((schoolClass) =>
+    (selectedClass === "all" || schoolClass.name === selectedClass) &&
     `${schoolClass.name} ${schoolClass.grade_level} ${schoolClass.shift} ${schoolClass.school_year}`
       .toLocaleLowerCase("pt-BR")
       .includes(normalizedClassQuery),
   );
+  const classNames = [...new Set((classes ?? []).map((item) => item.name))];
 
   return (
     <>
@@ -130,14 +133,14 @@ export default function Dashboard() {
         <div>
           <BookOpen />
           <strong>{active.length}</strong>
-          <span>Turmas ativas</span>
+          <span>Turmas da escola</span>
           <small>No espaço docente</small>
         </div>
         <div>
           <Users />
           <strong>{totalStudents}</strong>
           <span>Alunos acompanhados</span>
-          <small>Matrículas ativas neste ano</small>
+          <small>Alunos matriculados neste ano</small>
         </div>
         <div>
           <CalendarDays />
@@ -209,7 +212,13 @@ export default function Dashboard() {
             )}
           </div>
           {!!classes?.length && (
-            <label className="dashboard-class-search">
+            <div className="dashboard-class-filterbar"><label className="dashboard-class-select">
+              <span className="sr-only">Selecionar turma</span>
+              <select value={selectedClass} onChange={(event) => setSelectedClass(event.target.value)} aria-label="Selecionar turma">
+                <option value="all">Todas as turmas</option>
+                {classNames.map((name) => <option key={name} value={name}>{name}</option>)}
+              </select>
+            </label><label className="dashboard-class-search">
               <Search size={17} aria-hidden="true" />
               <input
                 type="search"
@@ -218,47 +227,25 @@ export default function Dashboard() {
                 value={classQuery}
                 onChange={(event) => setClassQuery(event.target.value)}
               />
-            </label>
+            </label></div>
           )}
         </div>
 
-        <div className="class-grid">
-          {visibleClasses.map((schoolClass) => (
-            <article className="class-card" key={schoolClass.id}>
-              <span className="class-icon">
-                <BookOpen />
-              </span>
-              <span className="pill">
-                {schoolClass.school_year}
-                {!schoolClass.active ? " · Arquivada" : ""}
-              </span>
-              <h3>{schoolClass.name}</h3>
-              <p>
-                {schoolClass.grade_level} · {schoolClass.shift}
-              </p>
-              <div className="row class-card-enrollment">
-                <span>
-                  {
-                    schoolClass.enrollments.filter(
-                      (enrollment: { status: string }) => enrollment.status === "active",
-                    ).length
-                  }{" "}
-                  alunos
-                </span>
+        <div className="class-grid peralta-dashboard-classes">
+          {visibleClasses.map((schoolClass, index) => (
+            <article className={`class-card peralta-class-tile peralta-class-tone-${index % 4}`} key={schoolClass.id}>
+              <div className="peralta-class-tile-head">
+                <span className="peralta-class-art"><img src={`/images/playful/${["books","blocks","rainbow","kite"][index % 4]}.svg`} alt="" width={92} height={92} loading="lazy" /></span>
+                <span className="peralta-class-year">{schoolClass.school_year}</span>
               </div>
-              <div className="actions dashboard-class-actions">
-                <Link
-                  to={`/portal/turmas/${schoolClass.id}`}
-                  className="button secondary"
-                >
-                  Acessar turma <ArrowUpRight size={16} />
-                </Link>
-                <Link
-                  to={`/portal/turmas/${schoolClass.id}?section=results`}
-                  className="button secondary"
-                >
-                  Resultado final
-                </Link>
+              <div className="peralta-class-tile-body">
+                <span className="peralta-class-stage">{schoolClass.grade_level} · {schoolClass.shift}</span>
+                <h3>{schoolClass.name}</h3>
+                <p><Users size={16} aria-hidden="true" /> {schoolClass.enrollments.filter((enrollment: { status: string }) => enrollment.status === "active").length} alunos</p>
+              </div>
+              <div className="peralta-class-tile-footer">
+                <Link to={`/portal/turmas/${schoolClass.id}`} className="button peralta-class-open">Selecionar turma <ArrowRight size={17}/></Link>
+                <Link to={`/portal/turmas/${schoolClass.id}?section=results`} className="peralta-class-results">Resultado final <ArrowUpRight size={15}/></Link>
               </div>
             </article>
           ))}
