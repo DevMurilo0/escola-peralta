@@ -100,11 +100,11 @@ export const fixtureSessions = [
     attendance_records: [
       {
         student_id: fixtureEnrollmentsA[0].student_id,
-        status: "present",
+        status: "present" as const,
       },
       {
         student_id: fixtureEnrollmentsA[1].student_id,
-        status: "absent",
+        status: "absent" as const,
       },
     ],
   },
