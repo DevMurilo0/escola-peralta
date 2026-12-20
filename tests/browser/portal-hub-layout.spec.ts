@@ -10,7 +10,7 @@ for (const viewport of [
     await page.setViewportSize(viewport);
     await page.goto("/portal-escola");
     await expect(page.getByRole("heading", { name: "Portal Escolar." })).toBeVisible();
-    await page.evaluate(() => document.fonts.ready);
+    await page.evaluate(async () => { await document.fonts.ready; });
 
     const teacher = page.getByRole("link", { name: /Entrar como professor/i });
     const student = page.getByRole("link", { name: /Entrar como aluno ou responsável/i });

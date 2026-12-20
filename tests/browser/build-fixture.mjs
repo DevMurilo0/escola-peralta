@@ -16,6 +16,7 @@ const result = await build({
     "@/shared/supabase/client": resolve("tests/browser/fixture-db.ts"),
     "@/shared/hooks/use-resource": resolve("tests/browser/fixture-navigation.ts"),
     "@/styles/globals.css": resolve("tests/browser/fixture-style.ts"),
+    "@/styles/portal-hub.css": resolve("tests/browser/fixture-style.ts"),
   },
   logLevel: "error",
 });

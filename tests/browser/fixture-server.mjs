@@ -5,7 +5,7 @@ const js = readFileSync("node_modules/.cache/peralta/fixture.js", "utf8");
 const css = readFileSync("src/styles/globals.css", "utf8").replace(
   /@import\s+["']tailwindcss["'];/,
   "",
-);
+) + "\n" + readFileSync("src/styles/portal-hub.css", "utf8");
 createServer((req, res) => {
   if (req.url === "/app.js") {
     res.setHeader("Content-Type", "text/javascript");
