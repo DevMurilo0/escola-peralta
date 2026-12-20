@@ -4,6 +4,7 @@ import { AuthProvider } from "@/features/auth/auth-context";
 import { ProtectedRoute, AdminRoute } from "./guards";
 import Loading from "@/shared/components/loading";
 const Login = lazy(() => import("@/pages/Login"));
+const StudentPortal = lazy(() => import("@/pages/StudentPortal"));
 const Dashboard = lazy(() => import("@/pages/Dashboard"));
 const ClassPage = lazy(() => import("@/pages/ClassPage"));
 const Calendar = lazy(() => import("@/pages/Calendar"));
@@ -18,6 +19,7 @@ export default function PortalRoutes() {
       <Suspense fallback={<Loading />}>
         <Routes>
           <Route path="login" element={<Login />} />
+          <Route path="aluno" element={<StudentPortal />} />
           <Route path="acesso-negado" element={<Denied />} />
           <Route element={<ProtectedRoute />}>
             <Route index element={<Dashboard />} />
