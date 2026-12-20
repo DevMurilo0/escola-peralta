@@ -4,71 +4,77 @@ import {
   BookOpen,
   CalendarCheck,
   ClipboardList,
-  GraduationCap,
-  Users,
 } from "lucide-react";
 import { Link } from "react-router-dom";
 import { school } from "@/config/school-config";
+import "@/styles/portal-hub.css";
 
+const illustrations = "/images/playful/";
 const logo = "/images/brand/escola-peralta-logo-refinada.webp";
 
 export default function PortalHub() {
   return (
-    <main id="main" className="school-portal-page">
-      <header className="school-portal-topbar">
-        <Link className="school-portal-back" to="/">
-          <ArrowLeft size={17} aria-hidden="true" />
+    <main id="main" className="peralta-access">
+      <header className="peralta-access-bar">
+        <Link className="peralta-access-back" to="/">
+          <ArrowLeft size={18} aria-hidden="true" />
           Voltar ao site
         </Link>
-        <span>GRAVATÁ · PERNAMBUCO</span>
+        <span>{school.city}</span>
       </header>
 
-      <section className="school-portal-content" aria-labelledby="school-portal-title">
-        <div className="school-access-intro">
-          <img className="school-access-rainbow" src="/images/playful/rainbow.svg" alt="" width={116} height={116} />
-          <img className="school-access-kite" src="/images/playful/kite.svg" alt="" width={116} height={116} />
-          <div className="school-access-medallion">
-            <img src={logo} width={132} height={132} alt={school.name} />
+      <section className="peralta-access-content" aria-labelledby="school-portal-title">
+        <div className="peralta-access-intro">
+          <div className="peralta-access-brand">
+            <img className="peralta-access-rainbow" src={illustrations + "rainbow.svg"} alt="" />
+            <div className="peralta-access-logo">
+              <img src={logo} width={132} height={132} alt={school.name} fetchPriority="high" />
+            </div>
+            <img className="peralta-access-kite" src={illustrations + "kite.svg"} alt="" />
           </div>
-          <span className="school-portal-kicker">UM ESPAÇO PARA CADA CAMINHO</span>
           <h1 id="school-portal-title">Portal <em>Escolar.</em></h1>
           <p>Bem-vindo! Escolha o portal que deseja acessar.</p>
         </div>
 
-        <section className="school-portal-options" aria-label="Escolha seu tipo de acesso">
-          <Link className="school-portal-card school-portal-teacher" to="/portal/login">
-            <div className="school-portal-card-top">
-              <span className="school-portal-card-icon"><GraduationCap size={32} aria-hidden="true" /></span>
-              <span className="school-portal-card-orb" aria-hidden="true"><BookOpen size={56} /></span>
+        <section className="peralta-access-options" aria-label="Escolha seu tipo de acesso">
+          <Link className="peralta-access-card peralta-access-teacher" to="/portal/login">
+            <div className="peralta-access-picture" aria-hidden="true">
+              <img className="peralta-access-art-secondary" src={illustrations + "pencil.svg"} alt="" />
+              <img className="peralta-access-art-main" src={illustrations + "books.svg"} alt="" />
+              <img className="peralta-access-art-star" src={illustrations + "star.svg"} alt="" />
             </div>
-            <span className="school-portal-card-label">PARA QUEM ENSINA</span>
-            <h2>Portal do Professor</h2>
-            <p>Organize suas turmas e acompanhe a aprendizagem dos alunos.</p>
-            <ul>
-              <li><ClipboardList size={17} aria-hidden="true" /> Turmas, notas e frequência</li>
-              <li><CalendarCheck size={17} aria-hidden="true" /> Calendário e registros</li>
-            </ul>
-            <span className="school-portal-card-action">Entrar como professor <ArrowRight size={19} /></span>
+            <div className="peralta-access-copy">
+              <h2>Portal do Professor</h2>
+              <p>Organize suas turmas e acompanhe a aprendizagem.</p>
+              <ul>
+                <li><ClipboardList size={17} aria-hidden="true" /> Turmas, notas e frequência</li>
+                <li><CalendarCheck size={17} aria-hidden="true" /> Calendário e registros</li>
+              </ul>
+            </div>
+            <span className="peralta-access-action">
+              Entrar como professor <ArrowRight size={20} aria-hidden="true" />
+            </span>
           </Link>
 
-          <Link className="school-portal-card school-portal-student" to="/portal/aluno">
-            <div className="school-portal-card-top">
-              <span className="school-portal-card-icon"><Users size={31} aria-hidden="true" /></span>
-              <span className="school-portal-card-orb" aria-hidden="true"><CalendarCheck size={54} /></span>
+          <Link className="peralta-access-card peralta-access-student" to="/portal/aluno">
+            <div className="peralta-access-picture" aria-hidden="true">
+              <img className="peralta-access-art-secondary" src={illustrations + "balloon.svg"} alt="" />
+              <img className="peralta-access-art-main" src={illustrations + "blocks.svg"} alt="" />
+              <img className="peralta-access-art-star" src={illustrations + "star.svg"} alt="" />
             </div>
-            <span className="school-portal-card-label">PARA ALUNOS E FAMÍLIAS</span>
-            <h2>Portal do Aluno</h2>
-            <p>Um jeito simples de acompanhar a rotina escolar e cada nova conquista.</p>
-            <ul>
-              <li><BookOpen size={17} aria-hidden="true" /> Notas e frequência</li>
-              <li><CalendarCheck size={17} aria-hidden="true" /> Atividades e avisos da escola</li>
-            </ul>
-            <span className="school-portal-card-action">Entrar como aluno ou responsável <ArrowRight size={19} /></span>
+            <div className="peralta-access-copy">
+              <h2>Portal do Aluno</h2>
+              <p>Para alunos e famílias acompanharem a rotina escolar.</p>
+              <ul>
+                <li><BookOpen size={17} aria-hidden="true" /> Notas e frequência</li>
+                <li><CalendarCheck size={17} aria-hidden="true" /> Atividades e avisos</li>
+              </ul>
+            </div>
+            <span className="peralta-access-action">
+              Entrar como aluno ou responsável <ArrowRight size={20} aria-hidden="true" />
+            </span>
           </Link>
         </section>
-
-        <div className="school-access-ribbon" aria-label="Nossa escola em cada etapa"><span><img src="/images/playful/star.svg" alt="" /> Aprender</span><span><img src="/images/playful/books.svg" alt="" /> Acompanhar</span><span><img src="/images/playful/balloon.svg" alt="" /> Crescer juntos</span></div>
-        <p className="school-portal-footnote">{school.name} · Aprender, crescer e caminhar juntos.</p>
       </section>
     </main>
   );

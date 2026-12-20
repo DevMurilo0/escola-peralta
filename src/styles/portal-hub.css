@@ -1,0 +1,323 @@
+/* A compact, illustrated entrance to the two school portals.
+   Use min-height rather than hiding overflow so zoom and very short
+   viewports never lose a navigation option. */
+.peralta-access {
+  --access-ink: #203650;
+  --access-blue: #24549a;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  padding: clamp(10px, 2.2svh, 24px) clamp(16px, 5vw, 64px);
+  gap: clamp(10px, 2svh, 20px);
+  color: var(--access-ink);
+  font-family: "Peralta Body", Arial, sans-serif;
+  background:
+    radial-gradient(ellipse at 4% 6%, #ffe2a1 0%, transparent 43%),
+    radial-gradient(ellipse at 98% 30%, #d3e6ff 0%, transparent 41%),
+    radial-gradient(ellipse at 90% 100%, #f8cdaf 0%, transparent 40%),
+    #fff5e7;
+}
+
+.peralta-access-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: min(1050px, 100%);
+  margin-inline: auto;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.peralta-access-bar > span {
+  font-size: 12px;
+  font-weight: 600;
+  color: #526279;
+}
+
+.peralta-access-back {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 15px;
+  border-radius: 14px 16px 13px 16px;
+  background: #e3edff;
+  color: #204d90;
+  box-shadow: 0 3px 0 #bdcfee;
+  font-size: 13px;
+  font-weight: 600;
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+.peralta-access-back:hover { transform: translateY(-2px); box-shadow: 0 5px 0 #bdcfee; }
+
+.peralta-access-content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(16px, 3.3svh, 32px);
+  width: min(920px, 100%);
+  margin: 0 auto;
+  padding-bottom: clamp(4px, 2svh, 24px);
+}
+
+.peralta-access-intro { text-align: center; }
+.peralta-access-brand {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: clamp(16px, 4.5vw, 60px);
+  margin-bottom: clamp(8px, 1.6svh, 18px);
+}
+.peralta-access-logo {
+  display: grid;
+  place-items: center;
+  width: clamp(90px, 18svh, 146px);
+  aspect-ratio: 1;
+  flex: 0 0 auto;
+  padding: 7px;
+  background: #fffdf8;
+  border: 2px solid #fff;
+  border-radius: 35% 43% 33% 39% / 41% 32% 42% 35%;
+  box-shadow: 0 5px 0 #edbc57, 0 9px 20px #8c5c2312;
+  transform: rotate(-4deg);
+}
+.peralta-access-logo img { width: 100%; height: 100%; object-fit: contain; transform: rotate(4deg); }
+.peralta-access-rainbow,
+.peralta-access-kite {
+  width: clamp(60px, 12svh, 100px);
+  aspect-ratio: 1;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+.peralta-access-rainbow { transform: rotate(-13deg) translateY(13%); }
+.peralta-access-kite { transform: rotate(12deg) translateY(-8%); }
+
+.peralta-access-intro h1 {
+  margin: 0 0 6px;
+  font-family: "Peralta Display", "Peralta Body", Arial, sans-serif;
+  font-size: clamp(37px, 7.2svh, 64px);
+  font-weight: 700;
+  line-height: 1.06;
+  letter-spacing: -.055em;
+}
+.peralta-access-intro h1 em { color: var(--access-blue); font-style: normal; }
+.peralta-access-intro p {
+  margin: 0;
+  color: #495d72;
+  font-size: clamp(14px, 2.3svh, 18px);
+  line-height: 1.4;
+}
+
+.peralta-access-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(14px, 2.5vw, 24px);
+}
+
+.peralta-access-card {
+  --card-bg: #dce9ff;
+  --card-border: #9db9e7;
+  --card-shadow: #a7bfe7;
+  --card-color: #24549a;
+  --card-button-hover: #1c417b;
+  --art-bg: #b8d2fa;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  position: relative;
+  isolation: isolate;
+  padding: clamp(15px, 2.7svh, 25px);
+  border: 2px solid var(--card-border);
+  border-radius: 30px 24px 31px 24px;
+  background: var(--card-bg);
+  box-shadow: 0 6px 0 var(--card-shadow), 0 12px 25px #20365012;
+  transition: transform .24s cubic-bezier(.2,.75,.3,1), box-shadow .24s ease;
+}
+.peralta-access-student {
+  --card-bg: #ffe3bc;
+  --card-border: #e9b679;
+  --card-shadow: #e8ba7e;
+  --card-color: #a0442e;
+  --card-button-hover: #823523;
+  --art-bg: #facd83;
+  border-radius: 24px 31px 24px 30px;
+}
+
+.peralta-access-picture {
+  position: relative;
+  width: min(100%, 240px);
+  height: clamp(76px, 15svh, 125px);
+  margin: 0 auto clamp(8px, 1.5svh, 15px);
+  flex-shrink: 0;
+}
+.peralta-access-picture::before {
+  content: "";
+  position: absolute;
+  inset: 5% 12% 5%;
+  background: var(--art-bg);
+  border-radius: 47% 53% 60% 40% / 48% 45% 55% 52%;
+  transform: rotate(-6deg);
+}
+.peralta-access-picture::after {
+  content: "";
+  position: absolute;
+  width: 12px;
+  aspect-ratio: 1;
+  left: 12%;
+  bottom: 12%;
+  border-radius: 50%;
+  background: #fff8e9;
+  box-shadow: 5px -16px 0 -3px #fff8e9;
+}
+.peralta-access-picture img {
+  position: absolute;
+  z-index: 1;
+  object-fit: contain;
+  pointer-events: none;
+  filter: drop-shadow(0 3px 0 #20365019);
+}
+.peralta-access-art-main {
+  height: 104%;
+  width: 55%;
+  left: 24%;
+  top: -2%;
+  transform: rotate(-9deg);
+}
+.peralta-access-art-secondary {
+  height: 76%;
+  width: 40%;
+  left: 1%;
+  top: 0;
+  transform: rotate(-20deg);
+}
+.peralta-access-art-star {
+  height: 45%;
+  width: 30%;
+  right: 0;
+  top: 16%;
+  transform: rotate(14deg);
+}
+.peralta-access-student .peralta-access-art-secondary { transform: rotate(15deg); }
+.peralta-access-student .peralta-access-art-main { transform: rotate(7deg); }
+
+.peralta-access-copy { min-width: 0; position: relative; }
+.peralta-access-copy h2 {
+  font-family: "Peralta Display", "Peralta Body", Arial, sans-serif;
+  font-size: clamp(24px, 3.9svh, 32px);
+  margin: 0 0 5px;
+  line-height: 1.1;
+  font-weight: 700;
+  letter-spacing: -.035em;
+}
+.peralta-access-copy p {
+  margin: 0 0 clamp(8px, 1.5svh, 13px);
+  font-size: clamp(13px, 2.2svh, 16px);
+  line-height: 1.4;
+  color: #445467;
+}
+.peralta-access-copy ul {
+  display: grid;
+  gap: 5px;
+  list-style: none;
+  margin: 0 0 clamp(11px, 2svh, 18px);
+  padding: 0;
+}
+.peralta-access-copy li {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-size: clamp(12px, 1.95svh, 15px);
+  font-weight: 600;
+  line-height: 1.4;
+}
+.peralta-access-copy li svg { color: var(--card-color); }
+
+.peralta-access-action {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 9px;
+  margin-top: auto;
+  min-height: 46px;
+  padding: 10px 15px;
+  border-radius: 15px 13px 16px 13px;
+  background: var(--card-color);
+  color: white;
+  box-shadow: 0 3px 0 #20365030;
+  font-weight: 600;
+  font-size: clamp(12px, 2svh, 15px);
+  line-height: 1.3;
+  transition: background .2s ease, transform .2s ease;
+}
+.peralta-access-action svg { transition: transform .2s ease; }
+.peralta-access-card:hover .peralta-access-action,
+.peralta-access-card:focus-visible .peralta-access-action { background: var(--card-button-hover); }
+@media (hover: hover) {
+  .peralta-access-card:hover {
+    transform: translateY(-4px) rotate(-.45deg);
+    box-shadow: 0 10px 0 var(--card-shadow), 0 18px 30px #20365017;
+  }
+  .peralta-access-student:hover { transform: translateY(-4px) rotate(.45deg); }
+  .peralta-access-card:hover .peralta-access-action svg { transform: translateX(3px); }
+}
+.peralta-access-card:active { transform: translateY(3px); box-shadow: 0 3px 0 var(--card-shadow); }
+
+/* Two full-width access cards on narrow phones, with the illustration beside
+   the text instead of using up a separate row. */
+@media (max-width: 640px) {
+  .peralta-access {
+    padding: 10px 14px 14px;
+    gap: 10px;
+  }
+  .peralta-access-bar > span { font-size: 10px; }
+  .peralta-access-back { padding-inline: 11px; font-size: 12px; }
+  .peralta-access-content { gap: clamp(13px, 2.2svh, 22px); padding-bottom: 6px; }
+  .peralta-access-brand { gap: clamp(14px, 6vw, 32px); margin-bottom: 9px; }
+  .peralta-access-logo { width: clamp(76px, 13svh, 115px); padding: 4px; }
+  .peralta-access-rainbow, .peralta-access-kite { width: clamp(48px, 9svh, 78px); }
+  .peralta-access-intro h1 { font-size: clamp(33px, 5.8svh, 47px); margin-bottom: 4px; }
+  .peralta-access-intro p { font-size: 13px; }
+  .peralta-access-options { grid-template-columns: 1fr; gap: 14px; }
+  .peralta-access-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) clamp(64px, 23vw, 110px);
+    grid-template-areas: "copy art" "action action";
+    align-items: center;
+    column-gap: 3px;
+    padding: clamp(12px, 2svh, 18px);
+    border-radius: 23px 19px 24px 19px;
+    box-shadow: 0 4px 0 var(--card-shadow), 0 9px 15px #2036500d;
+  }
+  .peralta-access-student { border-radius: 19px 24px 19px 23px; }
+  .peralta-access-copy { grid-area: copy; }
+  .peralta-access-copy h2 { font-size: clamp(21px, 3.65svh, 26px); margin-bottom: 3px; }
+  .peralta-access-copy p { font-size: 12px; margin-bottom: 7px; }
+  .peralta-access-copy ul { margin-bottom: 10px; gap: 3px; }
+  .peralta-access-copy li { font-size: 12px; gap: 5px; }
+  .peralta-access-copy li svg { width: 14px; height: 14px; }
+  .peralta-access-picture { grid-area: art; width: 100%; height: clamp(72px, 15svh, 115px); margin: 0; }
+  .peralta-access-action { grid-area: action; min-height: 42px; font-size: 12px; padding: 8px 11px; }
+  .peralta-access-action svg { width: 18px; height: 18px; }
+}
+@media (max-width: 640px) and (max-height: 670px) {
+  .peralta-access { padding-top: 7px; padding-bottom: 10px; gap: 6px; }
+  .peralta-access-content { gap: 12px; padding-bottom: 3px; }
+  .peralta-access-brand { margin-bottom: 6px; }
+  .peralta-access-intro h1 { font-size: 32px; }
+  .peralta-access-options { gap: 11px; }
+  .peralta-access-card { padding: 10px 12px; }
+  .peralta-access-copy h2 { font-size: 21px; }
+  .peralta-access-copy p { margin-bottom: 5px; }
+  .peralta-access-copy ul { margin-bottom: 8px; }
+}
+@media (max-width: 345px) {
+  .peralta-access-card { grid-template-columns: minmax(0, 1fr) 59px; }
+  .peralta-access-copy h2 { font-size: 19px; }
+  .peralta-access-copy li { font-size: 11px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .peralta-access-back, .peralta-access-card, .peralta-access-action, .peralta-access-action svg { transition: none; }
+  .peralta-access-back:hover, .peralta-access-card:hover, .peralta-access-card:active, .peralta-access-card:hover .peralta-access-action svg { transform: none; }
+}
