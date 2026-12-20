@@ -15,7 +15,7 @@ const result = await build({
     "@/features/auth/auth-context": resolve("tests/browser/fixture-auth.ts"),
     "@/shared/supabase/client": resolve("tests/browser/fixture-db.ts"),
     "@/shared/hooks/use-resource": resolve("tests/browser/fixture-navigation.ts"),
-    "@/styles/globals.css": resolve("tests/browser/fixture.css"),
+    "@/styles/globals.css": resolve("tests/browser/fixture-style.ts"),
   },
   logLevel: "error",
 });
