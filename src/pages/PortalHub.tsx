@@ -9,7 +9,6 @@ import {
 } from "lucide-react";
 import { Link } from "react-router-dom";
 import { school } from "@/config/school-config";
-import { Doodle } from "@/components/institutional/peralta-art";
 
 const logo = "/images/brand/escola-peralta-logo-refinada.webp";
 
@@ -26,8 +25,8 @@ export default function PortalHub() {
 
       <section className="school-portal-content" aria-labelledby="school-portal-title">
         <div className="school-access-intro">
-          <Doodle kind="rainbow" className="school-access-rainbow" />
-          <Doodle kind="kite" className="school-access-kite" />
+          <img className="school-access-rainbow" src="/images/playful/rainbow.svg" alt="" width={116} height={116} />
+          <img className="school-access-kite" src="/images/playful/kite.svg" alt="" width={116} height={116} />
           <div className="school-access-medallion">
             <img src={logo} width={132} height={132} alt={school.name} />
           </div>
