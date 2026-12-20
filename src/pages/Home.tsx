@@ -411,8 +411,8 @@ export default function Home() {
                 {school.city}
                 <ArrowUpRight size={18} />
               </a>
-              <Link className="footer-portal" to="/portal/login">
-                Portal do Professor <ArrowUpRight size={18} />
+              <Link className="footer-portal" to="/portal-escola">
+                Portal da Escola <ArrowUpRight size={18} />
               </Link>
             </div>
           </div>
