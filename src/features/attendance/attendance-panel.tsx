@@ -137,7 +137,7 @@ export function AttendancePanel({ classId, year, term, enrollments, sessions, di
             <input type="radio" name={`presence-${e.student_id}`} checked={records[e.student_id] === value} onChange={() => change(e.student_id, value as AttendanceRecord["status"])} />{label}
           </label>)}</div>
           {records[e.student_id] === "justified" && <label className="attendance-reason">Motivo da falta justificada <span>(opcional)</span><textarea maxLength={300} rows={2} value={reasons[e.student_id] ?? ""} onChange={event => changeReason(e.student_id, event.target.value)} placeholder="Ex.: consulta médica" /></label>}
-        </fieldset>)}}
+        </fieldset>)}
         <div className="save-bar"><p className="muted small">{dirty ? "Alterações ainda não salvas." : selected ? "Registros carregados." : "Marque a presença de todos os alunos."}</p>
           <button disabled={readOnly || pending || !dirty || Object.values(records).some(v => !v)} onClick={() => start(async () => {
             setMessage("Salvando...");
