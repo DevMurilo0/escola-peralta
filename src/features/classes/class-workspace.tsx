@@ -9,6 +9,7 @@ import {
   LibraryBig,
   Users,
 } from "lucide-react";
+import { DisciplinePicker } from "@/features/grades/discipline-picker";
 import { AttendancePanel, StudentAttendanceView } from "@/features/attendance/attendance-panel";
 import CurriculumPanel from "@/features/curriculum/curriculum-panel";
 import FinalResults from "@/features/grades/final-results";
@@ -82,7 +83,11 @@ export function ClassWorkspace({
     : null;
   const activeEnrollments = enrollments.filter((e) => e.status === "active");
   const [dirty, setDirty] = useState(false);
-  const gradeSubject = gradeSubjects.find(item => item === query.get("subject")) ?? "Língua Portuguesa";
+  const requestedSubject = query.get("subject");
+  const gradeSubject = requestedSubject && (gradeSubjects as readonly string[]).includes(requestedSubject)
+    ? requestedSubject
+    : requestedSubject === "Geral" ? "Geral" : null;
+  const showLegacySubject = grades.some((grade) => (grade.subject ?? "Geral") === "Geral");
   useUnsaved(dirty);
 
   function navigate(next: Record<string, string>) {
@@ -229,7 +234,7 @@ export function ClassWorkspace({
                     <button
                       className="module-card"
                       key={key}
-                      onClick={() => navigate({ term: String(term), module: key, ...(key === "grades" ? { subject: "Língua Portuguesa" } : {}) })}
+                      onClick={() => navigate({ term: String(term), module: key })}
                     >
                       <span className="module-icon"><Icon /></span>
                       <span>
@@ -245,13 +250,26 @@ export function ClassWorkspace({
           </>
         )}
 
+        {term && module === "grades" && !gradeSubject && !section && (
+          <>
+            <button className="workspace-back secondary" onClick={() => navigate({ term: String(term) })}>
+              <ArrowLeft size={17} /> Voltar aos módulos
+            </button>
+            <DisciplinePicker
+              termLabel={termLabel}
+              onSelect={(subject) => navigate({ term: String(term), module: "grades", subject })}
+              showLegacy={showLegacySubject}
+            />
+          </>
+        )}
+
         {term && module && !section && (
           <>
             <button
               className="workspace-back secondary"
-              onClick={() => navigate({ term: String(term) })}
+              onClick={() => navigate(module === "grades" ? { term: String(term), module: "grades" } : { term: String(term) })}
             >
-              <ArrowLeft size={17} /> Voltar aos módulos
+              <ArrowLeft size={17} /> {module === "grades" ? "Voltar às disciplinas" : "Voltar aos módulos"}
             </button>
             <span className="module-term-label">{termLabel}</span>
             {module === "attendance" ? (
@@ -276,7 +294,6 @@ export function ClassWorkspace({
               <GradesEditor
                 key={gradeSubject}
                 subject={gradeSubject}
-                onSubjectChange={(subject) => navigate({ term: String(term), module: "grades", subject })}
                 classId={c.id}
                 term={term}
                 enrollments={enrollments}
@@ -315,7 +332,7 @@ export function ClassWorkspace({
             </header>
             <div className="term-cards">
               {termLabels.map((label, index) => (
-                <button className="term-card" key={label} onClick={() => navigate({ student: selectedEnrollment.student_id, term: String(index + 1), subject: "Língua Portuguesa" })} aria-label={`Consultar ${label}`}>
+                <button className="term-card" key={label} onClick={() => navigate({ student: selectedEnrollment.student_id, term: String(index + 1) })} aria-label={`Consultar ${label}`}>
                   <span>{String(index + 1).padStart(2, "0")}</span>
                   <strong>{label}</strong>
                   <ChevronRight />
@@ -325,7 +342,21 @@ export function ClassWorkspace({
           </>
         )}
 
-        {selectedEnrollment && studentTerm && (
+        {selectedEnrollment && studentTerm && !gradeSubject && (
+          <>
+            <button className="workspace-back secondary" onClick={() => navigate({ student: selectedEnrollment.student_id })}>
+              <ArrowLeft size={17} /> Voltar aos bimestres
+            </button>
+            <DisciplinePicker
+              termLabel={termLabels[studentTerm - 1]}
+              onSelect={(subject) => navigate({ student: selectedEnrollment.student_id, term: String(studentTerm), subject })}
+              showLegacy={showLegacySubject}
+              description={`Notas de ${selectedEnrollment.students.full_name}`}
+            />
+          </>
+        )}
+
+        {selectedEnrollment && studentTerm && gradeSubject && (
           <>
             <button className="workspace-back secondary" onClick={() => navigate({ student: selectedEnrollment.student_id })}>
               <ArrowLeft size={17} /> Voltar aos bimestres
@@ -338,7 +369,6 @@ export function ClassWorkspace({
             <GradesEditor
               key={gradeSubject}
               subject={gradeSubject}
-              onSubjectChange={(subject) => navigate({ student: selectedEnrollment.student_id, term: String(studentTerm), subject })}
               classId={c.id}
               term={studentTerm}
               enrollments={[selectedEnrollment]}
