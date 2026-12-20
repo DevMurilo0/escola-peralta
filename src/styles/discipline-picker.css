@@ -1,0 +1,119 @@
+.discipline-picker {
+  margin: 12px 0 32px;
+}
+.discipline-picker-heading {
+  margin-bottom: 20px;
+}
+.discipline-picker-heading .eyebrow {
+  margin-bottom: 7px;
+  color: #65758a;
+}
+.discipline-picker-heading h1 {
+  margin: 0 0 5px;
+  font-size: clamp(26px, 3vw, 34px);
+  letter-spacing: -0.8px;
+}
+.discipline-picker-heading p {
+  margin: 0;
+}
+.discipline-picker-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.discipline-card {
+  min-height: 124px;
+  display: grid;
+  grid-template-columns: 44px 1fr 24px;
+  grid-template-rows: 44px 1fr;
+  align-items: center;
+  gap: 12px 10px;
+  padding: 17px 18px;
+  text-align: left;
+  color: var(--foreground);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  box-shadow: 0 2px 7px #20365008;
+  transition: border-color 160ms ease, box-shadow 160ms ease, transform 160ms ease, background 160ms ease;
+}
+.discipline-card:hover {
+  color: var(--foreground);
+  background: #fff;
+  border-color: #9d9bd4;
+  box-shadow: 0 8px 20px #34497812;
+  transform: translateY(-2px);
+}
+.discipline-card:focus-visible {
+  outline: 3px solid #8b83d7;
+  outline-offset: 3px;
+}
+.discipline-card-icon {
+  grid-row: 1;
+  grid-column: 1;
+  width: 43px;
+  height: 43px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+}
+.discipline-card-lilac {
+  color: #6f66a7;
+  background: #eeeafd;
+}
+.discipline-card-sage {
+  color: #5a775b;
+  background: #e8f0e5;
+}
+.discipline-card-peach {
+  color: #a7673f;
+  background: #f8e0cf;
+}
+.discipline-card-sun {
+  color: #805c16;
+  background: #ffdc67;
+}
+.discipline-card-arrow {
+  grid-column: 3;
+  grid-row: 1;
+  justify-self: end;
+  color: #6b648e;
+}
+.discipline-card strong {
+  grid-column: 1 / 4;
+  grid-row: 2;
+  align-self: start;
+  font-family: "Peralta Display", Arial, sans-serif;
+  font-size: 17px;
+  line-height: 1.3;
+  letter-spacing: -0.15px;
+}
+.discipline-card small {
+  grid-column: 1 / 4;
+  margin-top: -8px;
+  color: var(--muted);
+  font-size: 11px;
+}
+.discipline-picker-footnote {
+  margin: 16px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+@media (max-width: 760px) {
+  .discipline-picker-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 470px) {
+  .discipline-picker-grid {
+    gap: 9px;
+  }
+  .discipline-card {
+    min-height: 112px;
+    padding: 13px 12px;
+    border-radius: 12px;
+  }
+  .discipline-card strong {
+    font-size: 15px;
+  }
+}
