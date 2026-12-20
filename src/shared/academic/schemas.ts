@@ -19,6 +19,7 @@ export const gradeSchema = z.object({
 export const attendanceSchema = z.object({
   student_id: z.uuid(),
   status: z.enum(["present", "absent", "justified"]),
+  justification: z.string().trim().max(300).nullable().optional(),
 });
 export const loginSchema = z.object({
   email: z.email("Informe um e-mail válido."),
