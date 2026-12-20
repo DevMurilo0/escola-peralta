@@ -174,3 +174,37 @@ test("navegação lateral, menu mobile e sair levam às telas corretas", async (
     page.getByRole("button", { name: "Abrir navegação" }),
   ).toHaveAttribute("aria-expanded", "false");
 });
+
+
+test("seletor da Escola abre os dois portais e a prévia do aluno navega entre recursos", async ({
+  page,
+}) => {
+  await page.goto(`${fixture}/portal-escola`);
+  await expect(page.getByRole("heading", { name: "Portal Escolar." })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Portal do Professor" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Portal do Aluno" })).toBeVisible();
+
+  await page.getByRole("link", { name: /Entrar como professor/ }).click();
+  await expect(page).toHaveURL(`${fixture}/portal/login`);
+  await expect(page.getByRole("heading", { name: "Acesso ao portal" })).toBeVisible();
+
+  await page.goto(`${fixture}/portal-escola`);
+  await page.getByRole("link", { name: /Entrar como aluno ou responsável/ }).click();
+  await expect(page).toHaveURL(`${fixture}/portal/aluno`);
+  await expect(page.getByText(/Os dados exibidos são fictícios/)).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Olá, família!" })).toBeVisible();
+
+  await page.getByRole("navigation", { name: "Navegação do aluno" }).getByRole("link", { name: /Notas/ }).click();
+  await expect(page).toHaveURL(`${fixture}/portal/aluno/notas`);
+  await expect(page.getByRole("heading", { name: "Notas e boletim" })).toBeVisible();
+
+  await page.getByRole("navigation", { name: "Navegação do aluno" }).getByRole("link", { name: /Atividades/ }).click();
+  await expect(page).toHaveURL(`${fixture}/portal/aluno/atividades`);
+  await page.getByRole("button", { name: "Pendentes" }).click();
+  await expect(page.getByText("Leitura: histórias do nosso lugar")).toBeVisible();
+  await expect(page.getByText("Desafios de adição")).toHaveCount(0);
+
+  await page.getByRole("navigation", { name: "Navegação do aluno" }).getByRole("link", { name: /Avisos/ }).click();
+  await expect(page).toHaveURL(`${fixture}/portal/aluno/avisos`);
+  await expect(page.getByRole("heading", { name: "Avisos da escola" })).toBeVisible();
+});
