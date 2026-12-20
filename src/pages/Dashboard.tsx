@@ -242,7 +242,7 @@ export default function Dashboard() {
                 <span>
                   {
                     schoolClass.enrollments.filter(
-                      (enrollment) => enrollment.status === "active",
+                      (enrollment: { status: string }) => enrollment.status === "active",
                     ).length
                   }{" "}
                   alunos
