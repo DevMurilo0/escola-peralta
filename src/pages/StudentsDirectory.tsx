@@ -14,7 +14,11 @@ async function loadStudentsDirectory() {
     )
     .order("school_year", { ascending: false });
   if (error) throw new Error("Não foi possível carregar os alunos.");
-  return data;
+  return (data ?? []).map((row) => ({
+    ...row,
+    students: row.students[0] ?? null,
+    classes: row.classes[0] ?? null,
+  }));
 }
 
 export default function StudentsDirectory() {
