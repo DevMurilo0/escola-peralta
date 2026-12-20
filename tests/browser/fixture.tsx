@@ -1,10 +1,12 @@
-import { BrowserRouter, Route, Routes, useParams } from "react-router-dom";
+import { BrowserRouter, Route, Routes, useLocation, useParams } from "react-router-dom";
 import { createRoot } from "react-dom/client";
 import { PortalShell } from "@/components/portal-shell";
 import { ClassWorkspace } from "@/features/classes/class-workspace";
 import Dashboard from "@/pages/Dashboard";
 import Calendar from "@/pages/Calendar";
 import StudentsDirectory from "@/pages/StudentsDirectory";
+import PortalHub from "@/pages/PortalHub";
+import StudentPortal from "@/pages/StudentPortal";
 import { fixtureClasses, fixtureSessions } from "./fixture-data";
 
 function ClassFixture() {
@@ -38,6 +40,16 @@ function Destination({ title }: { title: string }) {
 }
 
 function FixtureRoutes() {
+  const { pathname } = useLocation();
+  if (pathname === "/portal-escola" || pathname.startsWith("/portal/aluno")) {
+    return (
+      <Routes>
+        <Route path="/portal-escola" element={<PortalHub />} />
+        <Route path="/portal/aluno/*" element={<StudentPortal />} />
+        <Route path="*" element={<Destination title="Página não encontrada" />} />
+      </Routes>
+    );
+  }
   return (
     <PortalShell name="Ana Oliveira (Teste)" admin>
       <Routes>
