@@ -6,6 +6,7 @@ import Loading from "@/shared/components/loading";
 const Login = lazy(() => import("@/pages/Login"));
 const StudentPortal = lazy(() => import("@/pages/StudentPortal"));
 const Dashboard = lazy(() => import("@/pages/Dashboard"));
+const ClassesList = lazy(() => import("@/pages/ClassesList"));
 const ClassPage = lazy(() => import("@/pages/ClassPage"));
 const Calendar = lazy(() => import("@/pages/Calendar"));
 const StudentsDirectory = lazy(() => import("@/pages/StudentsDirectory"));
@@ -23,7 +24,7 @@ export default function PortalRoutes() {
           <Route path="acesso-negado" element={<Denied />} />
           <Route element={<ProtectedRoute />}>
             <Route index element={<Dashboard />} />
-            <Route path="turmas" element={<Dashboard />} />
+            <Route path="turmas" element={<ClassesList />} />
             <Route path="turmas/:id" element={<ClassPage />} />
             <Route path="calendario" element={<Calendar />} />
             <Route path="alunos" element={<StudentsDirectory />} />
