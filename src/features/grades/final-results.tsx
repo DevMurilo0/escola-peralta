@@ -15,7 +15,8 @@ export default function FinalResults({ enrollments, grades }: { enrollments: Enr
   return <section className="panel"><h2>Resultado final por disciplina</h2>
     <p className="muted">Selecione uma disciplina para consultar as médias dos quatro bimestres. Média anual = (I + II + III + IV) ÷ 4.</p>
     <label className="grade-subject-picker">Disciplina<select value={subject} onChange={e => setSubject(e.target.value)}>
-      {gradeSubjects.map(item => <option key={item} value={item}>{item === "Geral" ? "Geral (notas anteriores)" : item}</option>)}
+      {gradeSubjects.map(item => <option key={item} value={item}>{item}</option>)}
+      {grades.some(grade => (grade.subject ?? "Geral") === "Geral") && <option value="Geral">Notas anteriores</option>}
     </select></label>
     {!enrollments.length ? <p className="empty">Nenhum aluno cadastrado.</p> : <div className="table-scroll"><table className="final-results">
       <thead><tr><th>Nº</th><th>Aluno</th>{termNames.map(name => <th key={name}>{name}</th>)}<th>Média anual</th><th>Situação</th></tr></thead>
