@@ -21,6 +21,7 @@ export type Grade = {
 export type AttendanceRecord = {
   student_id: string;
   status: "present" | "absent" | "justified";
+  justification?: string | null;
 };
 export type AttendanceSession = {
   id: string;
