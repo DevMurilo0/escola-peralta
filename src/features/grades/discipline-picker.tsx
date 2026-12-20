@@ -9,6 +9,7 @@ import {
   Landmark,
   Palette,
 } from "lucide-react";
+import "@/styles/discipline-picker.css";
 
 const disciplines = [
   { name: "Língua Portuguesa", icon: BookOpen, tone: "lilac" },
